@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- ^ Memberi tahu browser: "ini halaman HTML modern". Selalu baris pertama. -->
+
+<!-- data-title-id = judul tab saat bahasa Indonesia dipilih (lihat lang.js) -->
+<html lang="en" data-title-id="Answrillion — untukmu yang selalu penasaran dengan hal-hal unik dan tak biasa">
+
+<head>
+  <!-- <head> berisi informasi TENTANG halaman. Isinya tidak tampil di layar. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Answrillion — for the curious, the quirky, and the wonderfully random</title>
+
+  <!-- Ikon di tab browser: si anak bebek -->
+  <link rel="icon" href="assets/icons/duck.png">
+
+  <!-- Font pixel dari Google Fonts. Kalau internet mati, browser memakai font cadangan. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Bahasa: dipasang di <head> supaya tidak berkedip saat halaman dibuka -->
+  <script src="lang.js"></script>
+</head>
+
+<body>
+
+  <!-- ===== HEADER: bar di paling atas, dengan logo bebek ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="assets/icons/duck.png" alt="">Answrillion</a>
+    <nav>
+      <a href="geography.html"><span lang="en">Geography</span><span lang="id">Geografi</span></a>
+      <a href="countries.html"><span lang="en">Countries</span><span lang="id">Negara</span></a>
+      <a href="animals.html"><span lang="en">Animals</span><span lang="id">Hewan</span></a>
+      <a href="words.html"><span lang="en">Words</span><span lang="id">Kata</span></a>
+      <a href="more.html"><span lang="en">More</span><span lang="id">Lainnya</span></a>
+      <a href="about.html"><span lang="en">About</span><span lang="id">Tentang</span></a>
+    </nav>
+  </header>
+
+  <!-- ===== PEMANDANGAN HUTAN PIXEL =====
+       Kanvas ini kosong. Isinya digambar oleh pixel-art.js. -->
+  <div class="scene">
+    <canvas class="scene-canvas" data-scene="forest" aria-hidden="true"></canvas>
+  </div>
+
+  <main>
+
+    <!-- Papan judul yang "menempel" di bawah pemandangan -->
+    <section class="hero-sign pixel-frame">
+      <img class="sign-icon" src="assets/icons/duck.png" alt="">
+      <!-- Setiap teks ditulis dua kali: lang="en" (Inggris) dan lang="id" (Indonesia).
+           lang.js menampilkan salah satunya sesuai tombol EN · ID di menu. -->
+      <h1 lang="en">For the curious, the quirky, and the wonderfully random.</h1>
+      <h1 lang="id">Untukmu yang selalu penasaran dengan hal-hal unik dan tak biasa.</h1>
+      <p lang="en">Because the world is full of interesting little things.</p>
+      <p lang="id">Karena dunia menyimpan begitu banyak hal menarik.</p>
+      <div class="sign-buttons">
+        <a class="pixel-btn btn-pink" href="geography.html">▶ <span lang="en">Start</span><span lang="id">Mulai</span></a>
+        <a class="pixel-btn btn-green" href="animals.html">⌕ <span lang="en">Explore animals</span><span lang="id">Jelajahi hewan</span></a>
+      </div>
+    </section>
+
+    <!-- Fakta hari ini, dengan ikon lentera pixel -->
+    <section class="fact-box pixel-frame">
+      <canvas data-sprite="lantern" data-scale="5" class="flicker" role="img" aria-label="Lantern" data-label-id="Lentera"></canvas>
+      <div>
+        <p class="label"><span lang="en">Fact of the day</span><span lang="id">Fakta hari ini</span></p>
+        <p class="fact" lang="en">
+          Point Nemo, in the South Pacific, is so far from land that the closest
+          humans are often the astronauts on the International Space Station.
+        </p>
+        <p class="fact" lang="id">
+          Point Nemo di Pasifik Selatan begitu jauh dari daratan sehingga manusia
+          terdekat sering kali adalah para astronaut di Stasiun Luar Angkasa Internasional.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kartu-kartu bagian -->
+    <section>
+      <h2><span lang="en">Explore</span><span lang="id">Jelajahi</span></h2>
+      <div class="cards">
+
+        <!-- Satu kartu. Salin seluruh <a> ... </a> untuk menambah kartu. -->
+        <a href="geography.html" class="card pixel-frame">
+          <img src="assets/icons/earth.png" alt="">
+          <h3><span lang="en">Geography</span><span lang="id">Geografi</span></h3>
+          <p lang="en">Tangled borders, remote islands, and towns with very strange names.</p>
+          <p lang="id">Perbatasan yang ruwet, pulau terpencil, dan kota dengan nama yang aneh sekali.</p>
+        </a>
+
+        <a href="countries.html" class="card pixel-frame">
+          <img src="assets/icons/flag.png" alt="">
+          <h3><span lang="en">Countries</span><span lang="id">Negara</span></h3>
+          <p lang="en">Small, lesser-known countries and how they became independent.</p>
+          <p lang="id">Negara-negara kecil yang jarang dikenal dan kisah kemerdekaannya.</p>
+        </a>
+
+        <a href="animals.html" class="card pixel-frame">
+          <img src="assets/icons/snail.png" alt="">
+          <h3><span lang="en">Animals</span><span lang="id">Hewan</span></h3>
+          <p lang="en">Creatures sorted by group: mammals, birds, reptiles, insects and more.</p>
+          <p lang="id">Makhluk-makhluk unik per kelompok: mamalia, burung, reptil, serangga, dan lainnya.</p>
+        </a>
+
+        <a href="words.html" class="card pixel-frame">
+          <img src="assets/icons/book.png" alt="">
+          <h3><span lang="en">Words</span><span lang="id">Kata</span></h3>
+          <p lang="en">Five-letter words with short definitions, sorted by topic.</p>
+          <p lang="id">Kata lima huruf beserta definisi singkatnya, dikelompokkan per topik.</p>
+        </a>
+
+        <a href="more.html" class="card pixel-frame">
+          <img src="assets/icons/mushroom.png" alt="">
+          <h3><span lang="en">More</span><span lang="id">Lainnya</span></h3>
+          <p lang="en">Brand origins, random curiosities, and things still growing.</p>
+          <p lang="id">Asal-usul merek, keingintahuan acak, dan hal-hal yang masih tumbuh.</p>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER, dengan rumput pixel di atasnya ===== -->
+  <footer>
+    <p>Answrillion · <span lang="en">a passion project</span><span lang="id">proyek dari hati</span></p>
+  </footer>
+
+  <!-- Script ditaruh di paling bawah, supaya semua elemen di atas sudah ada saat script jalan -->
+  <script src="pixel-art.js"></script>
+  <script src="back-to-top.js"></script>
+</body>
+</html>

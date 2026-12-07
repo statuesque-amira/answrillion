@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-title-id="Lainnya — Answrillion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>More — Answrillion</title>
+  <link rel="icon" href="assets/icons/duck.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Bahasa: dipasang di <head> supaya tidak berkedip saat halaman dibuka -->
+  <script src="lang.js"></script>
+</head>
+
+<!-- Tema senja -->
+<body class="theme-dusk">
+
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="assets/icons/duck.png" alt="">Answrillion</a>
+    <nav>
+      <a href="geography.html"><span lang="en">Geography</span><span lang="id">Geografi</span></a>
+      <a href="countries.html"><span lang="en">Countries</span><span lang="id">Negara</span></a>
+      <a href="animals.html"><span lang="en">Animals</span><span lang="id">Hewan</span></a>
+      <a href="words.html"><span lang="en">Words</span><span lang="id">Kata</span></a>
+      <a href="more.html" aria-current="page"><span lang="en">More</span><span lang="id">Lainnya</span></a>
+      <a href="about.html"><span lang="en">About</span><span lang="id">Tentang</span></a>
+    </nav>
+  </header>
+
+  <div class="scene short">
+    <canvas class="scene-canvas" data-scene="dusk" aria-hidden="true"></canvas>
+  </div>
+
+  <main>
+    <section class="hero-sign pixel-frame">
+      <img class="sign-icon" src="assets/icons/mushroom.png" alt="">
+      <h1><span lang="en">More curiosities</span><span lang="id">Keingintahuan lainnya</span></h1>
+      <p lang="en">Where brand names really come from, and other odds and ends.</p>
+      <p lang="id">Dari mana sebenarnya nama-nama merek berasal, dan pernak-pernik menarik lainnya.</p>
+    </section>
+
+    <!-- Kotak "Surprise me": klik tombol untuk fakta acak -->
+    <section class="fact-box pixel-frame">
+      <img src="assets/icons/sparkle.png" alt="">
+      <div>
+        <p class="label"><span lang="en">Surprise me</span><span lang="id">Kejutkan aku</span></p>
+        <p class="fact" id="surprise-text"><span lang="en">Press the button for a random curiosity.</span><span lang="id">Tekan tombolnya untuk fakta acak.</span></p>
+        <p style="margin: 14px 0 4px;"><button class="pixel-btn btn-purple" id="surprise-button">→ <span lang="en">Next</span><span lang="id">Berikutnya</span></button></p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span lang="en">Brand origins</span><span lang="id">Asal-usul merek</span></h2>
+      <div class="entries two-col">
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/star.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Toys · Denmark</span><span lang="id">Mainan · Denmark</span></span>
+            <h3>LEGO</h3>
+            <p lang="en">The name comes from the Danish words <i>leg godt</i>, "play well". The company started in 1932 making wooden toys, long before the plastic bricks.</p>
+            <p lang="id">Namanya berasal dari kata bahasa Denmark <i>leg godt</i>, artinya "bermainlah dengan baik". Perusahaannya berdiri pada 1932 dan awalnya membuat mainan kayu, jauh sebelum ada balok plastiknya.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/The_Lego_Group" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/heart.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Food · USA</span><span lang="id">Makanan · AS</span></span>
+            <h3>Häagen-Dazs</h3>
+            <p lang="en">It sounds Scandinavian, but the name is made up. The brand was started in the Bronx, New York, in 1960, and the founders chose a Danish-sounding name to seem old-world.</p>
+            <p lang="id">Kedengarannya seperti dari Skandinavia, padahal namanya karangan belaka. Mereknya dimulai di Bronx, New York, pada 1960, dan pendirinya sengaja memilih nama yang terdengar seperti bahasa Denmark supaya terkesan klasik ala Eropa.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/H%C3%A4agen-Dazs" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/coin.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Games · Japan</span><span lang="id">Gim · Jepang</span></span>
+            <h3>Nintendo</h3>
+            <p lang="en">Founded in Kyoto in 1889 as a maker of <i>hanafuda</i> playing cards, almost a century before its first video games.</p>
+            <p lang="id">Didirikan di Kyoto pada 1889 sebagai pembuat kartu permainan <i>hanafuda</i>, hampir seabad sebelum gim video pertamanya.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/Nintendo" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/sparkle.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Tech · Scandinavia</span><span lang="id">Teknologi · Skandinavia</span></span>
+            <h3>Bluetooth</h3>
+            <p lang="en">Named after Harald "Bluetooth" Gormsson, a 10th-century Danish king. The logo combines his initials written in ancient runes.</p>
+            <p lang="id">Dinamai dari Harald "Bluetooth" Gormsson, raja Denmark abad ke-10. Logonya menggabungkan inisial namanya yang ditulis dengan aksara rune kuno.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/Bluetooth" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2><span lang="en">Coming soon</span><span lang="id">Segera hadir</span></h2>
+      <div class="cards">
+        <div class="card pixel-frame soon">
+          <img src="assets/icons/telescope.png" alt="">
+          <h3><span lang="en">TV shows</span><span lang="id">Acara TV</span></h3>
+          <p lang="en">Hidden gems from around the world.</p>
+          <p lang="id">Permata tersembunyi dari seluruh dunia.</p>
+        </div>
+        <div class="card pixel-frame soon">
+          <img src="assets/icons/book.png" alt="">
+          <h3><span lang="en">Untranslatable words</span><span lang="id">Kata tak terterjemahkan</span></h3>
+          <p lang="en">Words from other languages with no English equivalent.</p>
+          <p lang="id">Kata-kata dari bahasa lain yang tidak punya padanan dalam bahasa Inggris.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="back-link"><a class="pixel-btn btn-tan" href="index.html">← <span lang="en">Back home</span><span lang="id">Kembali ke beranda</span></a></p>
+  </main>
+
+  <footer>
+    <p>Answrillion · <span lang="en">a passion project</span><span lang="id">proyek dari hati</span></p>
+  </footer>
+
+  <script src="pixel-art.js"></script>
+  <script src="back-to-top.js"></script>
+
+  <!-- Script kecil untuk tombol "Surprise me" -->
+  <script>
+    // Tambahkan fakta baru di daftar ini: en = bahasa Inggris, id = bahasa Indonesia
+    // (jangan lupa tanda koma di antara baris)
+    const curiosities = [
+      { en: 'The Diomede Islands are only about 4 km apart, but the International Date Line runs between them.',
+        id: 'Kepulauan Diomede hanya berjarak sekitar 4 km, tapi Garis Tanggal Internasional melintas di antaranya.' },
+      { en: 'An axolotl can regrow a lost leg.',
+        id: 'Axolotl bisa menumbuhkan kembali kakinya yang hilang.' },
+      { en: 'Nintendo was making playing cards in 1889.',
+        id: 'Pada 1889, Nintendo masih membuat kartu permainan.' },
+      { en: 'Kiribati is the only country in all four hemispheres.',
+        id: 'Kiribati adalah satu-satunya negara yang berada di keempat belahan bumi.' },
+      { en: 'A blobfish only looks blobby when it is pulled out of the deep sea.',
+        id: 'Ikan blob hanya tampak seperti gumpalan saat ditarik keluar dari laut dalam.' },
+      { en: 'LEGO comes from the Danish "leg godt", meaning "play well".',
+        id: 'LEGO berasal dari bahasa Denmark "leg godt", artinya "bermainlah dengan baik".' },
+      { en: 'Bir Tawil is a piece of desert that no country claims.',
+        id: 'Bir Tawil adalah sepetak gurun yang tidak diklaim negara mana pun.' },
+    ];
+    const text = document.getElementById('surprise-text');
+    let last = -1;
+    document.getElementById('surprise-button').addEventListener('click', () => {
+      let i;
+      do { i = Math.floor(Math.random() * curiosities.length); } while (i === last);  // jangan sama dengan sebelumnya
+      last = i;
+      // Tulis kedua bahasa; style.css menampilkan yang sesuai pilihan
+      text.innerHTML = `<span lang="en">${curiosities[i].en}</span><span lang="id">${curiosities[i].id}</span>`;
+    });
+  </script>
+</body>
+</html>

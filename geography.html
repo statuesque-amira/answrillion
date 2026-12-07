@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-title-id="Geografi — Answrillion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geography — Answrillion</title>
+  <link rel="icon" href="assets/icons/duck.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Bahasa: dipasang di <head> supaya tidak berkedip saat halaman dibuka -->
+  <script src="lang.js"></script>
+</head>
+
+<!-- class="theme-bridge" mengganti semua warna ke tema jembatan taman (lihat style.css) -->
+<body class="theme-bridge">
+
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="assets/icons/duck.png" alt="">Answrillion</a>
+    <nav>
+      <!-- aria-current="page" menandai halaman yang sedang dibuka -->
+      <a href="geography.html" aria-current="page"><span lang="en">Geography</span><span lang="id">Geografi</span></a>
+      <a href="countries.html"><span lang="en">Countries</span><span lang="id">Negara</span></a>
+      <a href="animals.html"><span lang="en">Animals</span><span lang="id">Hewan</span></a>
+      <a href="words.html"><span lang="en">Words</span><span lang="id">Kata</span></a>
+      <a href="more.html"><span lang="en">More</span><span lang="id">Lainnya</span></a>
+      <a href="about.html"><span lang="en">About</span><span lang="id">Tentang</span></a>
+    </nav>
+  </header>
+
+  <!-- Pemandangan jembatan taman, digambar oleh pixel-art.js -->
+  <div class="scene short">
+    <canvas class="scene-canvas" data-scene="bridge" aria-hidden="true"></canvas>
+  </div>
+
+  <main>
+    <section class="hero-sign pixel-frame">
+      <img class="sign-icon" src="assets/icons/earth.png" alt="">
+      <h1><span lang="en">Geography</span><span lang="id">Geografi</span></h1>
+      <p lang="en">Tangled borders, unreachable oceans, and lakes the color of strawberry milk.</p>
+      <p lang="id">Perbatasan yang ruwet, samudra yang tak terjangkau, dan danau berwarna susu stroberi.</p>
+    </section>
+
+    <!-- Kotak "tahukah kamu" -->
+    <section class="fact-box pixel-frame">
+      <img src="assets/icons/mountain.png" alt="">
+      <div>
+        <p class="label"><span lang="en">Did you know?</span><span lang="id">Tahukah kamu?</span></p>
+        <p class="fact" lang="en">The summit of Chimborazo in Ecuador, not Mount Everest, is the point on Earth farthest from the planet's center, because Earth bulges at the equator.</p>
+        <p class="fact" lang="id">Puncak Gunung Chimborazo di Ekuador, bukan Gunung Everest, adalah titik di Bumi yang paling jauh dari pusat planet, karena Bumi menggembung di bagian khatulistiwa.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span lang="en">Entries</span><span lang="id">Entri</span></h2>
+      <div class="entries">
+
+        <!-- Satu entri. Salin seluruh <article> ... </article> untuk menambah entri baru.
+             Tulis setiap teks dua kali: lang="en" lalu lang="id". -->
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/map.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Borders · Europe</span><span lang="id">Perbatasan · Eropa</span></span>
+            <h3>Baarle-Hertog</h3>
+            <p lang="en">A Belgian town made of more than twenty separate pieces of land scattered inside the Dutch town of Baarle-Nassau. Some Dutch pockets sit inside the Belgian pieces, and the border runs straight through houses and cafés.</p>
+            <p lang="id">Sebuah kota Belgia yang terdiri dari lebih dari dua puluh potongan tanah terpisah, tersebar di dalam kota Baarle-Nassau milik Belanda. Ada pula kantong-kantong Belanda di dalam potongan Belgia itu, dan garis perbatasannya melintas tepat di tengah rumah dan kafe.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/Baarle-Hertog" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/compass.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Oceans · Pacific</span><span lang="id">Samudra · Pasifik</span></span>
+            <h3>Point Nemo</h3>
+            <p lang="en">The spot in the ocean farthest from any land, about 2,700 km from the nearest coast. It's so remote that the closest humans are often the astronauts on the International Space Station passing about 400 km overhead.</p>
+            <p lang="id">Titik di lautan yang paling jauh dari daratan mana pun, sekitar 2.700 km dari pantai terdekat. Saking terpencilnya, manusia terdekat sering kali adalah para astronaut di Stasiun Luar Angkasa Internasional yang melintas sekitar 400 km di atasnya.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/Pole_of_inaccessibility" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/pin.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Borders · Africa</span><span lang="id">Perbatasan · Afrika</span></span>
+            <h3>Bir Tawil</h3>
+            <p lang="en">About 2,000 km² of desert between Egypt and Sudan that neither country wants. Each claims a different, more valuable area nearby, and accepting Bir Tawil would weaken that claim, so it stays unclaimed.</p>
+            <p lang="id">Sekitar 2.000 km² gurun di antara Mesir dan Sudan yang tidak diinginkan oleh kedua negara. Masing-masing mengklaim wilayah lain di dekatnya yang lebih berharga, dan menerima Bir Tawil justru akan melemahkan klaim itu, jadi wilayah ini tetap tak bertuan.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/Bir_Tawil" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/island.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Lakes · Australia</span><span lang="id">Danau · Australia</span></span>
+            <h3><span lang="en">Lake Hillier</span><span lang="id">Danau Hillier</span></h3>
+            <p lang="en">A bright pink lake on Middle Island, off Western Australia. Its color is thought to come from salt-loving microorganisms such as the alga <i>Dunaliella salina</i>.</p>
+            <p lang="id">Danau berwarna merah muda terang di Pulau Middle, lepas pantai Australia Barat. Warnanya diduga berasal dari mikroorganisme penyuka garam, seperti alga <i>Dunaliella salina</i>.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/Lake_Hillier" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/globe.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Islands · Bering Strait</span><span lang="id">Pulau · Selat Bering</span></span>
+            <h3><span lang="en">The Diomede Islands</span><span lang="id">Kepulauan Diomede</span></h3>
+            <p lang="en">Two islands about 4 km apart: Big Diomede belongs to Russia, Little Diomede to the USA. The International Date Line runs between them, so they're nicknamed "Tomorrow Island" and "Yesterday Isle".</p>
+            <p lang="id">Dua pulau yang hanya berjarak sekitar 4 km: Diomede Besar milik Rusia, Diomede Kecil milik Amerika Serikat. Garis Tanggal Internasional melintas di antara keduanya, sehingga keduanya dijuluki "Pulau Besok" dan "Pulau Kemarin".</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/Diomede_Islands" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/earth.png" alt="">
+          <div>
+            <span class="badge"><span lang="en">Countries · Pacific</span><span lang="id">Negara · Pasifik</span></span>
+            <h3>Kiribati</h3>
+            <p lang="en">The only country that lies in all four hemispheres: north, south, east and west. Its 33 islands are spread across a huge stretch of the Pacific Ocean.</p>
+            <p lang="id">Satu-satunya negara yang terletak di keempat belahan bumi: utara, selatan, timur, dan barat. Ke-33 pulaunya tersebar di hamparan Samudra Pasifik yang sangat luas.</p>
+            <a class="source" href="https://en.wikipedia.org/wiki/Kiribati" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <p class="back-link"><a class="pixel-btn btn-tan" href="index.html">← <span lang="en">Back home</span><span lang="id">Kembali ke beranda</span></a></p>
+  </main>
+
+  <footer>
+    <p>Answrillion · <span lang="en">a passion project</span><span lang="id">proyek dari hati</span></p>
+  </footer>
+
+  <script src="pixel-art.js"></script>
+  <script src="back-to-top.js"></script>
+</body>
+</html>

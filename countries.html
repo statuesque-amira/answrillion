@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-title-id="Negara — Answrillion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countries — Answrillion</title>
+  <link rel="icon" href="assets/icons/duck.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Bahasa: dipasang di <head> supaya tidak berkedip saat halaman dibuka -->
+  <script src="lang.js"></script>
+</head>
+
+<!-- Tema laut malam -->
+<body class="theme-ocean">
+
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="assets/icons/duck.png" alt="">Answrillion</a>
+    <nav>
+      <a href="geography.html"><span lang="en">Geography</span><span lang="id">Geografi</span></a>
+      <a href="countries.html" aria-current="page"><span lang="en">Countries</span><span lang="id">Negara</span></a>
+      <a href="animals.html"><span lang="en">Animals</span><span lang="id">Hewan</span></a>
+      <a href="words.html"><span lang="en">Words</span><span lang="id">Kata</span></a>
+      <a href="more.html"><span lang="en">More</span><span lang="id">Lainnya</span></a>
+      <a href="about.html"><span lang="en">About</span><span lang="id">Tentang</span></a>
+    </nav>
+  </header>
+
+  <div class="scene short">
+    <canvas class="scene-canvas" data-scene="islands" aria-hidden="true"></canvas>
+  </div>
+
+  <main>
+    <section class="hero-sign pixel-frame">
+      <img class="sign-icon" src="assets/icons/flag.png" alt="">
+      <h1><span lang="en">Countries</span><span lang="id">Negara</span></h1>
+      <p lang="en">Small, lesser-known countries: how they became independent, and what makes them unusual.</p>
+      <p lang="id">Negara-negara kecil yang jarang dikenal: bagaimana mereka merdeka, dan apa yang membuat mereka unik.</p>
+    </section>
+
+    <section class="fact-box pixel-frame">
+      <img src="assets/icons/globe.png" alt="">
+      <div>
+        <p class="label"><span lang="en">Did you know?</span><span lang="id">Tahukah kamu?</span></p>
+        <p class="fact" lang="en">Liechtenstein and Uzbekistan are the only "doubly landlocked" countries: they're surrounded only by other countries that have no coastline either.</p>
+        <p class="fact" lang="id">Liechtenstein dan Uzbekistan adalah satu-satunya negara yang "terkurung daratan ganda": keduanya hanya dikelilingi negara-negara lain yang juga tidak punya garis pantai.</p>
+      </div>
+    </section>
+
+    <!-- Filter per wilayah. Memakai filter.js, sama seperti halaman Hewan. -->
+    <div class="filters" role="group" aria-label="Filter by region" data-label-id="Saring per wilayah">
+      <button class="pixel-btn" data-group="all" aria-pressed="true"><span lang="en">All</span><span lang="id">Semua</span></button>
+      <button class="pixel-btn" data-group="oceania" aria-pressed="false"><span lang="en">Oceania</span><span lang="id">Oseania</span></button>
+      <button class="pixel-btn" data-group="africa" aria-pressed="false"><span lang="en">Africa</span><span lang="id">Afrika</span></button>
+      <button class="pixel-btn" data-group="europe" aria-pressed="false"><span lang="en">Europe</span><span lang="id">Eropa</span></button>
+    </div>
+
+    <div class="entries">
+
+      <!-- ===== Satu negara =====
+           Salin seluruh <article> ... </article> untuk menambah negara.
+           data-group = wilayahnya (oceania / africa / europe / ...).
+           Tulis setiap teks dua kali: lang="en" lalu lang="id". -->
+      <article class="entry pixel-frame" data-group="oceania">
+        <img class="flag" src="assets/flags/tuvalu.png" alt="Flag of Tuvalu" data-alt-id="Bendera Tuvalu">
+        <div>
+          <span class="badge"><span lang="en">Oceania · Polynesia</span><span lang="id">Oseania · Polinesia</span></span>
+          <h3>Tuvalu</h3>
+          <p class="meta" lang="en"><b>Capital:</b> Funafuti · <b>Independent since:</b> 1 October 1978, from the United Kingdom</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> Funafuti · <b>Merdeka sejak:</b> 1 Oktober 1978, dari Britania Raya</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">Tuvalu used to be the Ellice Islands, part of one British colony together with the Gilbert Islands (today's Kiribati). In a 1974 vote the Ellice islanders chose to go their own way, and the new country of Tuvalu became independent four years later.</p>
+          <p lang="id">Dulu Tuvalu bernama Kepulauan Ellice, bagian dari satu koloni Inggris bersama Kepulauan Gilbert (sekarang Kiribati). Dalam pemungutan suara tahun 1974, penduduk Kepulauan Ellice memilih untuk berpisah, dan negara baru bernama Tuvalu merdeka empat tahun kemudian.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">"Tuvalu" means "eight standing together", for its eight traditionally inhabited islands.</li>
+            <li lang="id">"Tuvalu" berarti "delapan yang berdiri bersama", merujuk pada delapan pulaunya yang sejak dulu berpenghuni.</li>
+            <li lang="en">Its internet domain, <b>.tv</b>, is leased to companies worldwide and earns a big share of government income.</li>
+            <li lang="id">Domain internetnya, <b>.tv</b>, disewakan ke perusahaan di seluruh dunia dan menyumbang sebagian besar pendapatan pemerintah.</li>
+            <li lang="en">Its highest point is only about 4.6 m above sea level. In 2021 its foreign minister gave a climate speech standing knee-deep in the sea.</li>
+            <li lang="id">Titik tertingginya hanya sekitar 4,6 m di atas permukaan laut. Pada 2021, menteri luar negerinya berpidato soal iklim sambil berdiri di laut setinggi lutut.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/Tuvalu" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="oceania">
+        <img class="flag" src="assets/flags/nauru.png" alt="Flag of Nauru" data-alt-id="Bendera Nauru">
+        <div>
+          <span class="badge"><span lang="en">Oceania · Micronesia</span><span lang="id">Oseania · Mikronesia</span></span>
+          <h3>Nauru</h3>
+          <p class="meta" lang="en"><b>Capital:</b> none official (government in Yaren) · <b>Independent since:</b> 31 January 1968</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> tidak ada yang resmi (pemerintahan di Yaren) · <b>Merdeka sejak:</b> 31 Januari 1968</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">Nauru was ruled by Germany, then Australia, and was occupied by Japan during World War II. Afterwards it became a UN trust territory run by Australia, New Zealand and the UK, and it gained independence in 1968.</p>
+          <p lang="id">Nauru pernah dikuasai Jerman, lalu Australia, dan diduduki Jepang selama Perang Dunia II. Setelah itu Nauru menjadi wilayah perwalian PBB yang dikelola Australia, Selandia Baru, dan Inggris, hingga merdeka pada 1968.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">At about 21 km², it's the smallest republic in the world.</li>
+            <li lang="id">Dengan luas sekitar 21 km², Nauru adalah republik terkecil di dunia.</li>
+            <li lang="en">Phosphate formed from ancient seabird droppings made Nauruans some of the richest people per person in the 1970s. Mining left most of the island's interior bare.</li>
+            <li lang="id">Fosfat yang terbentuk dari kotoran burung laut purba membuat warga Nauru termasuk yang terkaya per orang di dunia pada 1970-an. Penambangannya membuat sebagian besar bagian tengah pulau gundul.</li>
+            <li lang="en">A single main road runs in a loop around the whole island.</li>
+            <li lang="id">Hanya ada satu jalan utama yang melingkari seluruh pulau.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/Nauru" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="oceania">
+        <img class="flag" src="assets/flags/kiribati.png" alt="Flag of Kiribati" data-alt-id="Bendera Kiribati">
+        <div>
+          <span class="badge"><span lang="en">Oceania · Micronesia</span><span lang="id">Oseania · Mikronesia</span></span>
+          <h3>Kiribati</h3>
+          <p class="meta" lang="en"><b>Capital:</b> South Tarawa · <b>Independent since:</b> 12 July 1979, from the United Kingdom</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> Tarawa Selatan · <b>Merdeka sejak:</b> 12 Juli 1979, dari Britania Raya</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">The Gilbert Islands were British for almost a century. When they became independent they took the name Kiribati, which is how "Gilberts" is said in the local language.</p>
+          <p lang="id">Kepulauan Gilbert berada di bawah Inggris selama hampir seabad. Saat merdeka, mereka memakai nama Kiribati, yaitu cara menyebut "Gilberts" dalam bahasa setempat.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">It's pronounced "Kiri-bas".</li>
+            <li lang="id">Namanya dibaca "Kiri-bas".</li>
+            <li lang="en">In 1995 it moved the International Date Line so the whole country shares the same day. It's now one of the first places to see each new year.</li>
+            <li lang="id">Pada 1995, Kiribati menggeser Garis Tanggal Internasional supaya seluruh negaranya berada di hari yang sama. Kini Kiribati termasuk tempat pertama di dunia yang menyambut tahun baru.</li>
+            <li lang="en">Kiritimati (Christmas Island) is one of the largest coral atolls on Earth by land area.</li>
+            <li lang="id">Kiritimati (Pulau Natal) adalah salah satu atol karang terbesar di Bumi berdasarkan luas daratannya.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/Kiribati" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="oceania">
+        <img class="flag" src="assets/flags/palau.png" alt="Flag of Palau" data-alt-id="Bendera Palau">
+        <div>
+          <span class="badge"><span lang="en">Oceania · Micronesia</span><span lang="id">Oseania · Mikronesia</span></span>
+          <h3>Palau</h3>
+          <p class="meta" lang="en"><b>Capital:</b> Ngerulmud · <b>Independent since:</b> 1 October 1994</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> Ngerulmud · <b>Merdeka sejak:</b> 1 Oktober 1994</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">After Spanish, German and Japanese rule, Palau was run by the United States as a UN trust territory after World War II. It took several referendums to approve a "Compact of Free Association" with the US, and Palau became independent in 1994.</p>
+          <p lang="id">Setelah dikuasai Spanyol, Jerman, dan Jepang, Palau dikelola Amerika Serikat sebagai wilayah perwalian PBB setelah Perang Dunia II. Butuh beberapa kali referendum untuk menyetujui "Perjanjian Asosiasi Bebas" dengan AS, hingga Palau merdeka pada 1994.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">In 2009 it created the world's first shark sanctuary.</li>
+            <li lang="id">Pada 2009, Palau membuat suaka hiu pertama di dunia.</li>
+            <li lang="en">Visitors sign the "Palau Pledge", stamped in their passport, promising to protect the islands.</li>
+            <li lang="id">Wisatawan menandatangani "Palau Pledge" yang dicap di paspor mereka, berjanji untuk menjaga kepulauan ini.</li>
+            <li lang="en">Jellyfish Lake is home to millions of golden jellyfish whose sting is too weak to hurt swimmers.</li>
+            <li lang="id">Danau Ubur-Ubur dihuni jutaan ubur-ubur emas yang sengatannya terlalu lemah untuk melukai perenang.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/Palau" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="africa">
+        <img class="flag" src="assets/flags/comoros.png" alt="Flag of Comoros" data-alt-id="Bendera Komoro">
+        <div>
+          <span class="badge"><span lang="en">Africa · Indian Ocean</span><span lang="id">Afrika · Samudra Hindia</span></span>
+          <h3><span lang="en">Comoros</span><span lang="id">Komoro</span></h3>
+          <p class="meta" lang="en"><b>Capital:</b> Moroni · <b>Independent since:</b> 6 July 1975, from France</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> Moroni · <b>Merdeka sejak:</b> 6 Juli 1975, dari Prancis</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">Comoros declared independence from France in 1975. One of its four main islands, Mayotte, voted to stay French and is still part of France today, although Comoros claims it.</p>
+          <p lang="id">Komoro menyatakan kemerdekaan dari Prancis pada 1975. Salah satu dari empat pulau utamanya, Mayotte, memilih tetap ikut Prancis dan sampai sekarang masih menjadi bagian Prancis, meskipun Komoro mengklaimnya.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">It's one of the world's top producers of ylang-ylang, a flower oil used in perfumes.</li>
+            <li lang="id">Komoro termasuk produsen utama minyak kenanga (ylang-ylang) di dunia, minyak bunga yang dipakai untuk parfum.</li>
+            <li lang="en">The coelacanth, a fish once thought to have died out with the dinosaurs, lives in its waters.</li>
+            <li lang="id">Ikan raja laut (coelacanth), yang dulu dikira sudah punah bersama dinosaurus, hidup di perairannya.</li>
+            <li lang="en">The flag's four stars and four stripes stand for the four islands, including Mayotte.</li>
+            <li lang="id">Empat bintang dan empat garis di benderanya melambangkan empat pulau, termasuk Mayotte.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/Comoros" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="africa">
+        <img class="flag" src="assets/flags/sao-tome-and-principe.png" alt="Flag of São Tomé and Príncipe" data-alt-id="Bendera São Tomé dan Príncipe">
+        <div>
+          <span class="badge"><span lang="en">Africa · Gulf of Guinea</span><span lang="id">Afrika · Teluk Guinea</span></span>
+          <h3><span lang="en">São Tomé and Príncipe</span><span lang="id">São Tomé dan Príncipe</span></h3>
+          <p class="meta" lang="en"><b>Capital:</b> São Tomé · <b>Independent since:</b> 12 July 1975, from Portugal</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> São Tomé · <b>Merdeka sejak:</b> 12 Juli 1975, dari Portugal</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">The islands were uninhabited when Portuguese sailors arrived around 1470. Portugal built sugar, and later cocoa and coffee, plantations worked by enslaved and forced labor. Independence came in 1975, soon after Portugal's Carnation Revolution.</p>
+          <p lang="id">Kepulauan ini belum berpenghuni saat pelaut Portugis tiba sekitar tahun 1470. Portugal membangun perkebunan tebu, lalu kakao dan kopi, yang dikerjakan oleh orang-orang yang diperbudak dan dipaksa bekerja. Kemerdekaan datang pada 1975, tak lama setelah Revolusi Anyelir di Portugal.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">The equator crosses the tiny islet of Ilhéu das Rolas, marked by a monument.</li>
+            <li lang="id">Garis khatulistiwa melintasi pulau mungil Ilhéu das Rolas, ditandai dengan sebuah monumen.</li>
+            <li lang="en">In the early 1900s it was briefly the world's biggest cocoa producer.</li>
+            <li lang="id">Pada awal 1900-an, negara ini sempat menjadi produsen kakao terbesar di dunia.</li>
+            <li lang="en">It's Africa's second-smallest country, after Seychelles.</li>
+            <li lang="id">Ini adalah negara terkecil kedua di Afrika, setelah Seychelles.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="africa">
+        <img class="flag" src="assets/flags/guinea-bissau.png" alt="Flag of Guinea-Bissau" data-alt-id="Bendera Guinea-Bissau">
+        <div>
+          <span class="badge"><span lang="en">Africa · West Africa</span><span lang="id">Afrika · Afrika Barat</span></span>
+          <h3>Guinea-Bissau</h3>
+          <p class="meta" lang="en"><b>Capital:</b> Bissau · <b>Independent since:</b> declared 24 September 1973, recognized by Portugal in 1974</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> Bissau · <b>Merdeka sejak:</b> diproklamasikan 24 September 1973, diakui Portugal pada 1974</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">The independence movement PAIGC, founded by Amílcar Cabral, fought Portuguese rule from 1963. Cabral was assassinated in January 1973, months before the movement declared independence. Portugal recognized it the following year, after its own revolution.</p>
+          <p lang="id">Gerakan kemerdekaan PAIGC, yang didirikan Amílcar Cabral, melawan kekuasaan Portugal sejak 1963. Cabral dibunuh pada Januari 1973, beberapa bulan sebelum gerakan itu memproklamasikan kemerdekaan. Portugal mengakuinya setahun kemudian, setelah revolusi di negaranya sendiri.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">Cashew nuts are its biggest export by far.</li>
+            <li lang="id">Kacang mete adalah ekspor terbesarnya, jauh di atas yang lain.</li>
+            <li lang="en">The Bijagós Archipelago has about 88 islands, and hippos there swim in salt water between them.</li>
+            <li lang="id">Kepulauan Bijagós terdiri dari sekitar 88 pulau, dan kuda nil di sana berenang di air laut dari pulau ke pulau.</li>
+            <li lang="en">On some Bijagós islands, women traditionally choose their husbands.</li>
+            <li lang="id">Di beberapa pulau Bijagós, menurut tradisi, perempuanlah yang memilih suaminya.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/Guinea-Bissau" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="africa">
+        <img class="flag" src="assets/flags/eswatini.png" alt="Flag of Eswatini" data-alt-id="Bendera Eswatini">
+        <div>
+          <span class="badge"><span lang="en">Africa · Southern Africa</span><span lang="id">Afrika · Afrika Selatan</span></span>
+          <h3>Eswatini</h3>
+          <p class="meta" lang="en"><b>Capitals:</b> Mbabane and Lobamba · <b>Independent since:</b> 6 September 1968, from the United Kingdom</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> Mbabane dan Lobamba · <b>Merdeka sejak:</b> 6 September 1968, dari Britania Raya</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">The kingdom became independent from Britain in 1968. On the 50th anniversary in 2018, King Mswati III changed its English name from Swaziland to Eswatini, "land of the Swazi".</p>
+          <p lang="id">Kerajaan ini merdeka dari Inggris pada 1968. Pada peringatan ke-50 di tahun 2018, Raja Mswati III mengganti nama bahasa Inggrisnya dari Swaziland menjadi Eswatini, "tanah orang Swazi".</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">It's one of the last absolute monarchies in the world.</li>
+            <li lang="id">Eswatini adalah salah satu monarki absolut terakhir di dunia.</li>
+            <li lang="en">It has two capitals: Mbabane for the government and Lobamba for the royal family and parliament.</li>
+            <li lang="id">Negara ini punya dua ibu kota: Mbabane untuk pemerintahan, dan Lobamba untuk keluarga kerajaan dan parlemen.</li>
+            <li lang="en">Every year, tens of thousands of young women take part in Umhlanga, the Reed Dance festival.</li>
+            <li lang="id">Setiap tahun, puluhan ribu perempuan muda ikut serta dalam Umhlanga, festival Tari Alang-Alang.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/Eswatini" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="europe">
+        <img class="flag" src="assets/flags/san-marino.png" alt="Flag of San Marino" data-alt-id="Bendera San Marino">
+        <div>
+          <span class="badge"><span lang="en">Europe · Inside Italy</span><span lang="id">Eropa · Di dalam Italia</span></span>
+          <h3>San Marino</h3>
+          <p class="meta" lang="en"><b>Capital:</b> City of San Marino · <b>Founded:</b> 301 AD, by tradition</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> Kota San Marino · <b>Didirikan:</b> tahun 301 M, menurut tradisi</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">San Marino never had to fight for independence. Tradition says a stonemason named Marinus started a community on Mount Titano in 301 AD, making it the world's oldest surviving republic. In 1797 it even politely turned down Napoleon's offer of more land.</p>
+          <p lang="id">San Marino tidak pernah harus berjuang untuk merdeka. Menurut tradisi, seorang tukang batu bernama Marinus mendirikan sebuah komunitas di Gunung Titano pada tahun 301 M, menjadikannya republik tertua di dunia yang masih bertahan. Pada 1797, San Marino bahkan dengan sopan menolak tawaran tanah tambahan dari Napoleon.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">It has two heads of state at the same time, the Captains Regent, elected every six months.</li>
+            <li lang="id">Negara ini punya dua kepala negara sekaligus, yaitu Kapten Regen, yang dipilih setiap enam bulan.</li>
+            <li lang="en">Abraham Lincoln was made an honorary citizen in 1861.</li>
+            <li lang="id">Abraham Lincoln diangkat menjadi warga kehormatannya pada 1861.</li>
+            <li lang="en">It's completely surrounded by Italy.</li>
+            <li lang="id">Seluruh wilayahnya dikelilingi oleh Italia.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/San_Marino" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="europe">
+        <img class="flag" src="assets/flags/liechtenstein.png" alt="Flag of Liechtenstein" data-alt-id="Bendera Liechtenstein">
+        <div>
+          <span class="badge"><span lang="en">Europe · Alps</span><span lang="id">Eropa · Pegunungan Alpen</span></span>
+          <h3>Liechtenstein</h3>
+          <p class="meta" lang="en"><b>Capital:</b> Vaduz · <b>Sovereign since:</b> 1806</p>
+          <p class="meta" lang="id"><b>Ibu kota:</b> Vaduz · <b>Berdaulat sejak:</b> 1806</p>
+          <h4><span lang="en">Independence</span><span lang="id">Kemerdekaan</span></h4>
+          <p lang="en">Liechtenstein became sovereign in 1806, when Napoleon included it in the Confederation of the Rhine, and fully independent when the German Confederation broke up in 1866. It abolished its army two years later.</p>
+          <p lang="id">Liechtenstein menjadi berdaulat pada 1806, saat Napoleon memasukkannya ke dalam Konfederasi Rhein, dan merdeka sepenuhnya ketika Konfederasi Jerman bubar pada 1866. Dua tahun kemudian, negara ini membubarkan tentaranya.</p>
+          <h4><span lang="en">Fun facts</span><span lang="id">Fakta seru</span></h4>
+          <ul class="facts">
+            <li lang="en">Its last military mission, in 1866, sent out 80 soldiers. As the popular story goes, 81 came home, after they picked up a new friend.</li>
+            <li lang="id">Misi militer terakhirnya, pada 1866, mengirim 80 tentara. Menurut cerita yang populer, 81 orang pulang, karena mereka mendapat seorang teman baru di jalan.</li>
+            <li lang="en">At the 1936 Olympics it found out its flag was identical to Haiti's, so it added the crown in 1937.</li>
+            <li lang="id">Di Olimpiade 1936, Liechtenstein baru sadar benderanya sama persis dengan bendera Haiti, jadi pada 1937 ditambahkanlah gambar mahkota.</li>
+            <li lang="en">It's ruled by a prince, from the House of Liechtenstein.</li>
+            <li lang="id">Negara ini dipimpin oleh seorang pangeran dari Wangsa Liechtenstein.</li>
+          </ul>
+          <a class="source" href="https://en.wikipedia.org/wiki/Liechtenstein" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="back-link"><a class="pixel-btn btn-tan" href="index.html">← <span lang="en">Back home</span><span lang="id">Kembali ke beranda</span></a></p>
+  </main>
+
+  <footer>
+    <p>Answrillion · <span lang="en">a passion project</span><span lang="id">proyek dari hati</span></p>
+  </footer>
+
+  <script src="pixel-art.js"></script>
+  <script src="back-to-top.js"></script>
+  <script src="filter.js"></script>
+</body>
+</html>

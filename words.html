@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-title-id="Kata lima huruf — Answrillion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Five-letter words — Answrillion</title>
+  <link rel="icon" href="assets/icons/duck.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Bahasa: dipasang di <head> supaya tidak berkedip saat halaman dibuka -->
+  <script src="lang.js"></script>
+</head>
+
+<!-- Tema perpustakaan -->
+<body class="theme-library">
+
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="assets/icons/duck.png" alt="">Answrillion</a>
+    <nav>
+      <a href="geography.html"><span lang="en">Geography</span><span lang="id">Geografi</span></a>
+      <a href="countries.html"><span lang="en">Countries</span><span lang="id">Negara</span></a>
+      <a href="animals.html"><span lang="en">Animals</span><span lang="id">Hewan</span></a>
+      <a href="words.html" aria-current="page"><span lang="en">Words</span><span lang="id">Kata</span></a>
+      <a href="more.html"><span lang="en">More</span><span lang="id">Lainnya</span></a>
+      <a href="about.html"><span lang="en">About</span><span lang="id">Tentang</span></a>
+    </nav>
+  </header>
+
+  <div class="scene short">
+    <canvas class="scene-canvas" data-scene="library" aria-hidden="true"></canvas>
+  </div>
+
+  <main>
+    <section class="hero-sign pixel-frame">
+      <img class="sign-icon" src="assets/icons/book.png" alt="">
+      <h1><span lang="en">Five-letter words</span><span lang="id">Kata lima huruf</span></h1>
+      <p lang="en">Short words with stories behind them, sorted by topic. The little icon tells you the category.</p>
+      <p lang="id">Kata-kata pendek bahasa Inggris yang menyimpan cerita, dikelompokkan per topik. Ikon kecilnya menunjukkan kategori.</p>
+    </section>
+
+    <!-- Kata hari ini: dipilih otomatis dari kartu di bawah, berganti tiap hari -->
+    <section class="fact-box pixel-frame">
+      <canvas data-sprite="book" data-scale="5" role="img" aria-label="Book" data-label-id="Buku"></canvas>
+      <div>
+        <p class="label"><span lang="en">Word of the day</span><span lang="id">Kata hari ini</span></p>
+        <p class="fact"><b id="wotd-word">…</b>: <span id="wotd-def"></span></p>
+      </div>
+    </section>
+
+    <!-- Filter kategori. Ikon pixel-nya digambar oleh pixel-art.js (data-sprite). -->
+    <div class="filters" role="group" aria-label="Filter by category" data-label-id="Saring per kategori">
+      <button class="pixel-btn" data-group="all" aria-pressed="true"><span lang="en">All</span><span lang="id">Semua</span></button>
+      <button class="pixel-btn" data-group="plants" aria-pressed="false"><canvas data-sprite="fern" data-scale="2" aria-hidden="true"></canvas><span lang="en">Plants</span><span lang="id">Tumbuhan</span></button>
+      <button class="pixel-btn" data-group="animals" aria-pressed="false"><canvas data-sprite="paw" data-scale="2" aria-hidden="true"></canvas><span lang="en">Animals</span><span lang="id">Hewan</span></button>
+      <button class="pixel-btn" data-group="food" aria-pressed="false"><canvas data-sprite="apple" data-scale="2" aria-hidden="true"></canvas><span lang="en">Food</span><span lang="id">Makanan</span></button>
+      <button class="pixel-btn" data-group="earth" aria-pressed="false"><canvas data-sprite="cloud" data-scale="2" aria-hidden="true"></canvas><span lang="en">Earth &amp; sky</span><span lang="id">Bumi &amp; langit</span></button>
+      <button class="pixel-btn" data-group="other" aria-pressed="false"><canvas data-sprite="book" data-scale="2" aria-hidden="true"></canvas><span lang="en">Other</span><span lang="id">Lainnya</span></button>
+    </div>
+
+    <!-- ===== Daftar kata =====
+         Satu kartu = satu <article>. Untuk menambah kata, salin satu kartu lalu ganti:
+           data-group   → kategori: plants / animals / food / earth / other
+           data-sprite  → ikonnya: fern / paw / apple / cloud / book
+           <h3>         → katanya (5 huruf). Kotak-kotak hurufnya dibuat otomatis.
+           .pos & .def  → jenis kata & definisi, masing-masing dua kali (lang="en" dan lang="id")
+         Kata yang tidak cocok di satu kategori, atau terlalu rumit, masuk "other" dengan ikon buku. -->
+    <div class="entries two-col">
+
+      <!-- Tumbuhan -->
+      <article class="entry word-card pixel-frame" data-group="plants">
+        <canvas data-sprite="fern" data-scale="3" role="img" aria-label="Plants" data-label-id="Tumbuhan"></canvas>
+        <div>
+          <h3 class="tiles">FROND</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A large leaf divided into many small parts, like the leaf of a fern or palm.</p>
+          <p class="def" lang="id">Daun besar yang terbagi menjadi banyak bagian kecil, seperti daun pakis atau palem.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="plants">
+        <canvas data-sprite="fern" data-scale="3" role="img" aria-label="Plants" data-label-id="Tumbuhan"></canvas>
+        <div>
+          <h3 class="tiles">SEPAL</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">One of the small leaf-like parts that wrap and protect a flower before it opens.</p>
+          <p class="def" lang="id">Kelopak: bagian kecil mirip daun yang membungkus dan melindungi bunga sebelum mekar.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="plants">
+        <canvas data-sprite="fern" data-scale="3" role="img" aria-label="Plants" data-label-id="Tumbuhan"></canvas>
+        <div>
+          <h3 class="tiles">SEDGE</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A grass-like plant with a solid, often triangular stem that grows in wet places.</p>
+          <p class="def" lang="id">Teki: tumbuhan mirip rumput dengan batang padat yang sering berbentuk segitiga, tumbuh di tempat basah.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="plants">
+        <canvas data-sprite="fern" data-scale="3" role="img" aria-label="Plants" data-label-id="Tumbuhan"></canvas>
+        <div>
+          <h3 class="tiles">TANSY</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A strong-smelling plant with clusters of small, button-like yellow flowers.</p>
+          <p class="def" lang="id">Tumbuhan berbau tajam dengan gerombolan bunga kuning kecil berbentuk seperti kancing.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="plants">
+        <canvas data-sprite="fern" data-scale="3" role="img" aria-label="Plants" data-label-id="Tumbuhan"></canvas>
+        <div>
+          <h3 class="tiles">AGAVE</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A desert plant with thick, spiky leaves. Some kinds are used to make tequila and syrup.</p>
+          <p class="def" lang="id">Tumbuhan gurun berdaun tebal dan berduri. Beberapa jenisnya dipakai untuk membuat tequila dan sirup.</p>
+        </div>
+      </article>
+
+      <!-- Hewan -->
+      <article class="entry word-card pixel-frame" data-group="animals">
+        <canvas data-sprite="paw" data-scale="3" role="img" aria-label="Animals" data-label-id="Hewan"></canvas>
+        <div>
+          <h3 class="tiles">OKAPI</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A shy forest animal from Central Africa, related to the giraffe, with zebra-like stripes on its legs.</p>
+          <p class="def" lang="id">Hewan hutan pemalu dari Afrika Tengah, kerabat jerapah, dengan belang seperti zebra di kakinya.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="animals">
+        <canvas data-sprite="paw" data-scale="3" role="img" aria-label="Animals" data-label-id="Hewan"></canvas>
+        <div>
+          <h3 class="tiles">QUOLL</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A spotted, cat-sized meat-eating marsupial from Australia and New Guinea.</p>
+          <p class="def" lang="id">Hewan berkantung pemakan daging seukuran kucing, bertotol-totol, dari Australia dan Papua.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="animals">
+        <canvas data-sprite="paw" data-scale="3" role="img" aria-label="Animals" data-label-id="Hewan"></canvas>
+        <div>
+          <h3 class="tiles">HYRAX</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A small, furry African mammal that looks like a guinea pig but is a distant relative of elephants.</p>
+          <p class="def" lang="id">Mamalia kecil berbulu dari Afrika yang mirip marmut, tapi sebenarnya kerabat jauh gajah.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="animals">
+        <canvas data-sprite="paw" data-scale="3" role="img" aria-label="Animals" data-label-id="Hewan"></canvas>
+        <div>
+          <h3 class="tiles">EGRET</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A heron, usually white, that grows long decorative feathers in the breeding season.</p>
+          <p class="def" lang="id">Kuntul: sejenis bangau, biasanya putih, yang menumbuhkan bulu hias panjang saat musim kawin.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="animals">
+        <canvas data-sprite="paw" data-scale="3" role="img" aria-label="Animals" data-label-id="Hewan"></canvas>
+        <div>
+          <h3 class="tiles">SKINK</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A lizard with smooth, shiny scales and usually short legs.</p>
+          <p class="def" lang="id">Kadal (seperti kadal kebun) dengan sisik halus mengilap dan kaki yang biasanya pendek.</p>
+        </div>
+      </article>
+
+      <!-- Makanan -->
+      <article class="entry word-card pixel-frame" data-group="food">
+        <canvas data-sprite="apple" data-scale="3" role="img" aria-label="Food" data-label-id="Makanan"></canvas>
+        <div>
+          <h3 class="tiles">MOCHI</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A soft, chewy Japanese cake made from pounded sticky rice.</p>
+          <p class="def" lang="id">Kue Jepang yang lembut dan kenyal, terbuat dari beras ketan yang ditumbuk.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="food">
+        <canvas data-sprite="apple" data-scale="3" role="img" aria-label="Food" data-label-id="Makanan"></canvas>
+        <div>
+          <h3 class="tiles">UMAMI</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">The savory, "meaty" taste, considered the fifth basic taste after sweet, sour, salty and bitter.</p>
+          <p class="def" lang="id">Rasa gurih seperti kaldu daging, dianggap sebagai rasa dasar kelima setelah manis, asam, asin, dan pahit.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="food">
+        <canvas data-sprite="apple" data-scale="3" role="img" aria-label="Food" data-label-id="Makanan"></canvas>
+        <div>
+          <h3 class="tiles">BLINI</h3>
+          <p class="pos"><span lang="en">noun (plural)</span><span lang="id">kata benda (jamak)</span></p>
+          <p class="def" lang="en">Small, thin Russian pancakes, often served with sour cream or caviar.</p>
+          <p class="def" lang="id">Panekuk tipis kecil khas Rusia, sering disajikan dengan krim asam atau kaviar.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="food">
+        <canvas data-sprite="apple" data-scale="3" role="img" aria-label="Food" data-label-id="Makanan"></canvas>
+        <div>
+          <h3 class="tiles">SUMAC</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A tangy, deep-red spice made from dried berries, popular in Middle Eastern cooking.</p>
+          <p class="def" lang="id">Rempah merah tua yang rasanya asam segar, dibuat dari buah beri kering, populer di masakan Timur Tengah.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="food">
+        <canvas data-sprite="apple" data-scale="3" role="img" aria-label="Food" data-label-id="Makanan"></canvas>
+        <div>
+          <h3 class="tiles">TORTE</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A rich, often layered cake, usually made with lots of eggs and ground nuts.</p>
+          <p class="def" lang="id">Kue yang kaya rasa dan sering bertingkat, biasanya dibuat dengan banyak telur dan kacang yang dihaluskan.</p>
+        </div>
+      </article>
+
+      <!-- Bumi & langit -->
+      <article class="entry word-card pixel-frame" data-group="earth">
+        <canvas data-sprite="cloud" data-scale="3" role="img" aria-label="Earth and sky" data-label-id="Bumi dan langit"></canvas>
+        <div>
+          <h3 class="tiles">FJORD</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A long, narrow arm of the sea between steep cliffs, carved out by a glacier.</p>
+          <p class="def" lang="id">Teluk laut yang panjang dan sempit di antara tebing curam, terbentuk karena dikikis gletser.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="earth">
+        <canvas data-sprite="cloud" data-scale="3" role="img" aria-label="Earth and sky" data-label-id="Bumi dan langit"></canvas>
+        <div>
+          <h3 class="tiles">ATOLL</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A ring-shaped coral island, or chain of islands, around a lagoon.</p>
+          <p class="def" lang="id">Atol: pulau karang berbentuk cincin, atau rangkaian pulau, yang mengelilingi sebuah laguna.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="earth">
+        <canvas data-sprite="cloud" data-scale="3" role="img" aria-label="Earth and sky" data-label-id="Bumi dan langit"></canvas>
+        <div>
+          <h3 class="tiles">KARST</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A landscape of limestone worn away by water into caves, sinkholes and underground rivers.</p>
+          <p class="def" lang="id">Bentang alam batu kapur yang terkikis air menjadi gua, lubang runtuhan, dan sungai bawah tanah.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="earth">
+        <canvas data-sprite="cloud" data-scale="3" role="img" aria-label="Earth and sky" data-label-id="Bumi dan langit"></canvas>
+        <div>
+          <h3 class="tiles">SLEET</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">Rain that freezes into small ice pellets as it falls, or a mix of rain and snow.</p>
+          <p class="def" lang="id">Hujan yang membeku menjadi butiran es kecil saat jatuh, atau campuran hujan dan salju.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="earth">
+        <canvas data-sprite="cloud" data-scale="3" role="img" aria-label="Earth and sky" data-label-id="Bumi dan langit"></canvas>
+        <div>
+          <h3 class="tiles">DELTA</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">Flat land at the mouth of a river, built up from mud and sand the river carries.</p>
+          <p class="def" lang="id">Daratan datar di muara sungai, terbentuk dari lumpur dan pasir yang dibawa aliran sungai.</p>
+        </div>
+      </article>
+
+      <!-- Lainnya (ikon buku): kata umum atau terlalu rumit untuk satu kategori -->
+      <article class="entry word-card pixel-frame" data-group="other">
+        <canvas data-sprite="book" data-scale="3" role="img" aria-label="Other" data-label-id="Lainnya"></canvas>
+        <div>
+          <h3 class="tiles">HYGGE</h3>
+          <p class="pos"><span lang="en">noun, from Danish</span><span lang="id">kata benda, dari bahasa Denmark</span></p>
+          <p class="def" lang="en">A cozy, warm feeling of comfort and contentment, like candles, blankets and good company.</p>
+          <p class="def" lang="id">Rasa nyaman, hangat, dan tenteram, seperti suasana lilin, selimut, dan kebersamaan dengan orang-orang terdekat.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="other">
+        <canvas data-sprite="book" data-scale="3" role="img" aria-label="Other" data-label-id="Lainnya"></canvas>
+        <div>
+          <h3 class="tiles">ENNUI</h3>
+          <p class="pos"><span lang="en">noun, from French</span><span lang="id">kata benda, dari bahasa Prancis</span></p>
+          <p class="def" lang="en">A tired, restless boredom from having nothing interesting to do.</p>
+          <p class="def" lang="id">Rasa bosan yang lesu dan gelisah karena tidak ada hal menarik untuk dilakukan.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="other">
+        <canvas data-sprite="book" data-scale="3" role="img" aria-label="Other" data-label-id="Lainnya"></canvas>
+        <div>
+          <h3 class="tiles">NADIR</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">The lowest point of something. In astronomy, the point in the sky directly below you.</p>
+          <p class="def" lang="id">Titik terendah dari sesuatu. Dalam astronomi, titik di langit yang tepat berada di bawah kakimu.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="other">
+        <canvas data-sprite="book" data-scale="3" role="img" aria-label="Other" data-label-id="Lainnya"></canvas>
+        <div>
+          <h3 class="tiles">AXIOM</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A statement accepted as true without needing proof, used as a starting point for reasoning.</p>
+          <p class="def" lang="id">Aksioma: pernyataan yang diterima sebagai benar tanpa perlu dibuktikan, dipakai sebagai titik awal penalaran.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="other">
+        <canvas data-sprite="book" data-scale="3" role="img" aria-label="Other" data-label-id="Lainnya"></canvas>
+        <div>
+          <h3 class="tiles">FUGUE</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">A piece of music in which one melody is repeated and woven together by several voices. Also a dreamlike state in which a person forgets who they are.</p>
+          <p class="def" lang="id">Komposisi musik di mana satu melodi diulang dan dijalin oleh beberapa suara. Juga berarti keadaan seperti mimpi ketika seseorang lupa siapa dirinya.</p>
+        </div>
+      </article>
+
+      <article class="entry word-card pixel-frame" data-group="other">
+        <canvas data-sprite="book" data-scale="3" role="img" aria-label="Other" data-label-id="Lainnya"></canvas>
+        <div>
+          <h3 class="tiles">QUALM</h3>
+          <p class="pos"><span lang="en">noun</span><span lang="id">kata benda</span></p>
+          <p class="def" lang="en">An uneasy feeling of doubt about whether you are doing the right thing.</p>
+          <p class="def" lang="id">Perasaan ragu dan tidak tenang, apakah yang kamu lakukan sudah benar.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="back-link"><a class="pixel-btn btn-tan" href="index.html">← <span lang="en">Back home</span><span lang="id">Kembali ke beranda</span></a></p>
+  </main>
+
+  <footer>
+    <p>Answrillion · <span lang="en">a passion project</span><span lang="id">proyek dari hati</span></p>
+  </footer>
+
+  <script src="pixel-art.js"></script>
+  <script src="back-to-top.js"></script>
+  <script src="filter.js"></script>
+
+  <script>
+    // 1) Ubah tiap kata menjadi 5 kotak huruf: FROND → [F][R][O][N][D]
+    document.querySelectorAll('.tiles').forEach((el) => {
+      const word = el.textContent.trim();
+      el.setAttribute('aria-label', word);          // pembaca layar tetap membaca katanya utuh
+      el.innerHTML = [...word].map((ch) => `<span aria-hidden="true">${ch}</span>`).join('');
+    });
+
+    // 2) Kata hari ini: berganti otomatis setiap hari, diambil dari kartu di atas
+    const cards = [...document.querySelectorAll('.word-card')];
+    const day = Math.floor(Date.now() / 86400000);  // jumlah hari sejak 1 Januari 1970
+    const pick = cards[day % cards.length];
+    document.getElementById('wotd-word').textContent = pick.querySelector('.tiles').getAttribute('aria-label');
+    // Salin kedua definisi (Inggris & Indonesia); style.css menampilkan yang sesuai bahasa
+    document.getElementById('wotd-def').innerHTML = [...pick.querySelectorAll('.def')]
+      .map((def) => `<span lang="${def.lang}">${def.innerHTML}</span>`)
+      .join('');
+  </script>
+</body>
+</html>

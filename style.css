@@ -1,0 +1,612 @@
+/* =========================================================
+   style.css — tampilan Answrillion, gaya pixel art.
+   Aturan CSS dibaca:   SIAPA { properti: nilai; }
+   Titik (.card) artinya "elemen dengan class="card"".
+
+   TEMA: setiap halaman punya suasana sendiri. Warnanya disimpan
+   dalam "variabel" (--bg, --panel, dst). <body class="theme-...">
+   mengganti nilai variabel itu, jadi semua komponen di bawah
+   otomatis ikut berubah warna.
+   ========================================================= */
+
+/* --- Tema dasar: hutan lentera (Beranda) --- */
+:root {
+  --bg: #13201b;         --dot: #1f3328;
+  --text: #f3e7b3;       --muted: #c9d77a;
+  --header-bg: #1a2f24;  --header-line: #1d2a2a;
+  --logo: #f2c14e;       --logo-shadow: #5a3a22;
+  --nav: #f3e7b3;        --nav-hover: #f2c14e;
+  --sign-bg: #efe2b0;    --sign-text: #5a3a22;  --sign-title: #24452f;  --sign-frame: #5a3a22;
+  --panel: #24452f;      --panel-text: #f3e7b3; --panel-muted: #c9d77a; --panel-title: #f2c14e;
+  --frame: #3d6b3f;      --frame-hover: #f2c14e;
+  --accent: #f2c14e;     --ground: #24452f;     --scene-bg: #1a2f24;
+
+  --font-pixel: "Pixelify Sans", "Courier New", monospace;  /* judul */
+  --font-body:  "VT323", "Courier New", monospace;          /* teks biasa */
+}
+
+/* --- Tema jembatan taman (Geografi): hijau-teal gelap, aksen lila --- */
+.theme-bridge {
+  --bg: #132320;         --dot: #1c322e;
+  --text: #eef3df;       --muted: #b9cfa8;
+  --header-bg: #1a2e28;  --header-line: #0c1714;
+  --logo: #fff3c4;       --logo-shadow: #5e4580;
+  --nav: #eef3df;        --nav-hover: #e8b4cc;
+  --sign-bg: #f1ebf5;    --sign-text: #4f6a45;  --sign-title: #5e4580;  --sign-frame: #9a76b0;
+  --panel: #213a33;      --panel-text: #eef3df; --panel-muted: #b9cfa8; --panel-title: #d7b6e6;
+  --frame: #5e4580;      --frame-hover: #e6c34a;
+  --accent: #c9a3dc;     --ground: #2f5a2e;     --scene-bg: #1f3326;
+}
+
+/* --- Tema hutan jamur (Hewan): ungu malam --- */
+.theme-mushroom {
+  --bg: #15112a;         --dot: #221c40;
+  --text: #ece6ff;       --muted: #b8a9f0;
+  --header-bg: #1c1733;  --header-line: #0d0a1a;
+  --logo: #ffd27a;       --logo-shadow: #4b3f8f;
+  --nav: #ece6ff;        --nav-hover: #ffd27a;
+  --sign-bg: #ece6ff;    --sign-text: #4b3f8f;  --sign-title: #2e2660;  --sign-frame: #f4a640;
+  --panel: #2a2350;      --panel-text: #ece6ff; --panel-muted: #b8a9f0; --panel-title: #ffd27a;
+  --frame: #6a5cb8;      --frame-hover: #f4a640;
+  --accent: #f4a640;     --ground: #2e2660;     --scene-bg: #2e2660;
+}
+
+/* --- Tema laut malam (Negara): biru tua, aksen kuning bulan --- */
+.theme-ocean {
+  --bg: #0f1a2e;         --dot: #18263f;
+  --text: #eaf2ff;       --muted: #a9bfdc;
+  --header-bg: #13203a;  --header-line: #08101e;
+  --logo: #ffd96a;       --logo-shadow: #2c4a8a;
+  --nav: #eaf2ff;        --nav-hover: #ffd96a;
+  --sign-bg: #eef4ff;    --sign-text: #2c4a8a;  --sign-title: #1b3366;  --sign-frame: #ffd96a;
+  --panel: #1b2b4a;      --panel-text: #eaf2ff; --panel-muted: #a9bfdc; --panel-title: #ffd96a;
+  --frame: #34528c;      --frame-hover: #ffd96a;
+  --accent: #8cc8ff;     --ground: #1b2b4a;     --scene-bg: #13203a;
+}
+
+/* --- Tema perpustakaan (Five-letter words): cokelat kayu, cahaya lilin --- */
+.theme-library {
+  --bg: #1b140f;         --dot: #271d15;
+  --text: #f3e7d3;       --muted: #cdb48e;
+  --header-bg: #241a12;  --header-line: #0f0a06;
+  --logo: #ffd96a;       --logo-shadow: #6b4a2a;
+  --nav: #f3e7d3;        --nav-hover: #ffd96a;
+  --sign-bg: #f6ecd6;    --sign-text: #6b4a2a;  --sign-title: #3a2616;  --sign-frame: #e8b86a;
+  --panel: #2e2219;      --panel-text: #f3e7d3; --panel-muted: #cdb48e; --panel-title: #ffd96a;
+  --frame: #6b4a2a;      --frame-hover: #e8b86a;
+  --accent: #e8b86a;     --ground: #2e2219;     --scene-bg: #2a1d14;
+}
+
+/* --- Tema senja (Lainnya): gabungan keduanya --- */
+.theme-dusk {
+  --bg: #241f3a;         --dot: #2f2850;
+  --text: #fbeefc;       --muted: #e0c6e6;
+  --header-bg: #2e2660;  --header-line: #15112a;
+  --logo: #ffe0a3;       --logo-shadow: #7d5a9c;
+  --nav: #fbeefc;        --nav-hover: #ffe0a3;
+  --sign-bg: #fdf0f6;    --sign-text: #7d5a9c;  --sign-title: #4b3f8f;  --sign-frame: #e6c34a;
+  --panel: #3a3158;      --panel-text: #fbeefc; --panel-muted: #e0c6e6; --panel-title: #f2c6dc;
+  --frame: #b48ac4;      --frame-hover: #ffe0a3;
+  --accent: #ffe0a3;     --ground: #3a3158;     --scene-bg: #4b3f8f;
+}
+
+* { box-sizing: border-box; }
+
+/* Matikan "ligatur" (huruf gabungan) di semua teks.
+   Font Pixelify Sans menggabungkan "fi" jadi satu bentuk yang mirip "A",
+   sehingga "Geografi" terbaca "GeograA". */
+html, button, input { font-variant-ligatures: none; }
+
+/* Elemen dengan atribut hidden harus benar-benar tersembunyi
+   (dipakai tombol filter di halaman Hewan) */
+[hidden] { display: none !important; }
+
+/* --- Seluruh halaman --- */
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* Titik-titik pixel samar di latar: kotak 3×3 di pojok tiap ubin 36×36 */
+  background-image:
+    linear-gradient(90deg, var(--bg) 33px, transparent 0),
+    linear-gradient(var(--bg) 33px, var(--dot) 0);
+  background-size: 36px 36px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a { color: inherit; }
+
+/* --- Bingkai pixel ---
+   Bukan border biasa: empat bayangan tebal di atas, bawah, kiri, kanan.
+   Pojoknya jadi "terpotong" seperti kotak di game retro. */
+.pixel-frame {
+  box-shadow:
+    0 -4px 0 0 var(--frame),
+    0  4px 0 0 var(--frame),
+    -4px 0 0 0 var(--frame),
+     4px 0 0 0 var(--frame),
+    0 10px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Gambar pixel di kanvas harus tetap tajam saat dibesarkan */
+canvas { image-rendering: pixelated; }
+
+/* --- Header --- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background: var(--header-bg);
+  border-bottom: 4px solid var(--header-line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: var(--logo);
+  text-decoration: none;
+  text-shadow: 3px 3px 0 var(--logo-shadow);   /* bayangan "pixel", tanpa blur */
+}
+
+.logo img {
+  height: 58px;   /* agak tinggi karena ada telinga kelinci */
+  margin: -6px 0;
+  transition: transform 0.15s steps(2);
+}
+.logo:hover img { transform: rotate(-8deg) translateY(-2px); }   /* bebeknya bergoyang */
+
+/* Menu boleh turun ke baris berikutnya kalau layarnya sempit */
+.site-header { flex-wrap: wrap; gap: 8px 24px; }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+nav a {
+  color: var(--nav);
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {          /* halaman yang sedang dibuka */
+  color: var(--nav-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* --- Dua bahasa (lihat lang.js) ---
+   <html lang="en"> → sembunyikan semua teks lang="id", dan sebaliknya. */
+html[lang="en"] body [lang="id"],
+html[lang="id"] body [lang="en"] { display: none !important; }
+
+/* Tombol ganti bahasa di ujung menu: EN · ID, yang aktif menyala */
+nav { align-items: center; }
+.pixel-btn.lang-switch {
+  --btn: var(--header-bg);
+  --btn-dark: var(--accent);
+  --btn-text: var(--nav);
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 1rem;
+  margin-left: 4px;
+}
+.lang-switch .on {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* --- Pemandangan pixel di atas halaman --- */
+.scene {
+  height: clamp(300px, 62vh, 560px);
+  background: var(--scene-bg);
+  border-bottom: 4px solid var(--header-line);
+}
+.scene.short { height: clamp(240px, 46vh, 420px); }   /* versi lebih pendek untuk halaman isi */
+
+.scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Papan judul (menimpa bagian bawah pemandangan) --- */
+.hero-sign {
+  --frame: var(--sign-frame);
+  position: relative;
+  max-width: 720px;
+  margin: -80px auto 56px;
+  padding: 22px 30px;
+  background: var(--sign-bg);
+  color: var(--sign-text);
+  text-align: center;
+}
+
+.hero-sign h1 {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 0 0 10px;
+  color: var(--sign-title);
+}
+
+.hero-sign p { margin: 0; }
+
+/* Di halaman isi, papan judul menimpa lebih sedikit supaya pemandangannya kelihatan */
+.scene.short + main .hero-sign { margin-top: -40px; }
+
+.sign-icon {
+  width: 72px;
+  margin: -64px auto 8px;   /* ikon "menyembul" di atas papan */
+  display: block;
+}
+
+.sign-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* --- Tombol pixel (seperti di lembar aset) --- */
+.pixel-btn {
+  --btn: #6fb35a; --btn-dark: #3f7a35; --btn-text: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: var(--btn);
+  color: var(--btn-text);
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.18),        /* bayangan bawah di dalam tombol */
+    inset 0  4px 0 rgba(255, 255, 255, 0.25),  /* kilap atas */
+    0 -4px 0 0 var(--btn-dark), 0 4px 0 0 var(--btn-dark),
+    -4px 0 0 0 var(--btn-dark), 4px 0 0 0 var(--btn-dark);
+}
+.pixel-btn:hover  { transform: translateY(-2px); }
+.pixel-btn:active { transform: translateY(2px); }
+.btn-pink   { --btn: #e56b8a; --btn-dark: #a8445f; }
+.btn-purple { --btn: #b49ae0; --btn-dark: #6f58a8; }
+.btn-tan    { --btn: #f2d29b; --btn-dark: #a87a45; --btn-text: #6b4a2a; }
+.btn-green  { --btn: #6fb35a; --btn-dark: #3f7a35; }
+
+/* --- Fakta hari ini --- */
+.fact-box {
+  --frame: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--panel);
+  color: var(--panel-text);
+  padding: 20px 26px;
+  margin-bottom: 56px;
+}
+.fact-box canvas,
+.fact-box img { flex-shrink: 0; }
+.fact-box img { width: 56px; }
+
+.label {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.fact-box .fact {
+  margin: 4px 0 0;
+  font-size: 1.5rem;
+}
+
+/* Lentera berkedip pelan, seperti api */
+.flicker { animation: flicker 2.4s steps(1) infinite; }
+@keyframes flicker {
+  0%   { filter: drop-shadow(0 0 6px var(--accent)); }
+  40%  { filter: drop-shadow(0 0 10px var(--accent)); }
+  55%  { filter: drop-shadow(0 0 4px var(--accent)); }
+  70%  { filter: drop-shadow(0 0 9px var(--accent)); }
+}
+
+/* --- Judul bagian --- */
+h2 {
+  font-family: var(--font-pixel);
+  font-size: 1.6rem;
+  color: var(--text);
+  margin: 0 0 22px;
+}
+h2::before {
+  content: "✦ ";
+  color: var(--accent);
+}
+
+section + section { margin-top: 56px; }
+
+/* --- Kartu bagian (Beranda) --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));   /* 3 kartu per baris di layar lebar */
+  gap: 28px;
+}
+
+.card {
+  display: block;
+  background: var(--panel);
+  padding: 20px;
+  color: var(--panel-text);
+  text-decoration: none;
+  transition: transform 0.1s steps(2);   /* gerak patah-patah, khas retro */
+}
+.card:hover {
+  --frame: var(--frame-hover);
+  transform: translateY(-4px);
+}
+.card img { height: 56px; }
+.card h3 {
+  font-family: var(--font-pixel);
+  font-size: 1.35rem;
+  margin: 10px 0 4px;
+  color: var(--panel-title);
+}
+.card p {
+  margin: 0;
+  color: var(--panel-muted);
+}
+.card.soon { opacity: 0.55; }
+.card.soon:hover { --frame: var(--frame); transform: none; }
+
+/* --- Entri ensiklopedia (halaman isi) --- */
+.entries {
+  display: grid;
+  gap: 32px;
+}
+.entries.two-col { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.entry {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: var(--panel);
+  color: var(--panel-text);
+  padding: 20px 24px;
+}
+.entry:hover { --frame: var(--frame-hover); }
+
+.entry-icon {
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.entry h3 {
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  margin: 4px 0 6px;
+  color: var(--panel-title);
+}
+.entry p { margin: 0 0 8px; }
+
+.sci-name {
+  font-style: italic;
+  color: var(--panel-muted);
+}
+.weird {
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+.source {
+  color: var(--panel-muted);
+  font-size: 1.15rem;
+}
+.source:hover { color: var(--accent); }
+
+/* Lencana kecil (kategori) */
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--accent);
+  color: var(--panel);
+}
+
+/* --- Kartu negara (halaman Negara) --- */
+.flag {
+  width: 132px;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.meta {
+  color: var(--panel-muted);
+  font-size: 1.15rem;
+}
+.meta b { color: var(--panel-text); font-weight: normal; }
+
+.entry h4 {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+
+/* Daftar fakta dengan bintang pixel sebagai penanda */
+.facts {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+.facts li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+}
+.facts li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--panel-title);
+}
+
+/* --- Kartu kata (halaman Five-letter words) --- */
+.word-card { align-items: flex-start; }
+.word-card > canvas { flex-shrink: 0; margin-top: 6px; }
+
+/* Lima kotak huruf, seperti ubin permainan kata */
+.word-card .tiles {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.tiles span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+  background: var(--sign-bg);
+  color: var(--sign-title);
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 1.4rem;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18), 0 3px 0 var(--frame);
+}
+.word-card:hover .tiles span { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18), 0 3px 0 var(--frame-hover); }
+
+.pos {                       /* jenis kata: noun, verb, ... */
+  font-style: italic;
+  color: var(--panel-muted);
+  margin: 0 0 2px !important;
+}
+
+/* Ikon pixel di dalam tombol filter */
+.filters .pixel-btn canvas { display: block; }
+
+/* --- Tombol filter (halaman Hewan, Negara & Kata) --- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 40px;
+  padding: 4px;
+}
+.filters .pixel-btn { font-size: 1rem; padding: 6px 14px; }
+.filters .pixel-btn[aria-pressed="true"] {   /* tombol yang sedang aktif */
+  --btn: var(--accent);
+  --btn-dark: var(--frame-hover);
+  --btn-text: var(--panel);
+}
+.filters .pixel-btn[aria-pressed="false"] {
+  --btn: var(--panel);
+  --btn-dark: var(--frame);
+  --btn-text: var(--panel-text);
+}
+
+.back-link { margin: 64px 0 0; text-align: center; }
+
+/* --- Tombol "kembali ke atas" (dibuat oleh back-to-top.js) ---
+   Warnanya ikut tema halaman: latar panel, bingkai warna aksen. */
+.back-to-top {
+  --btn: var(--panel);
+  --btn-dark: var(--accent);
+  --btn-text: var(--panel-text);
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.2s steps(3), transform 0.2s steps(3), visibility 0.2s;
+}
+.back-to-top.show {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.back-to-top.show:hover  { transform: translateY(-2px); }
+.back-to-top.show:active { transform: translateY(2px); }
+
+/* --- Footer dengan rumput pixel --- */
+footer {
+  margin-top: 80px;
+  /* 16px pertama warna latar (di belakang rumput), sisanya tanah */
+  background: linear-gradient(var(--bg) 16px, var(--ground) 16px);
+  color: var(--text);
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+footer::before {
+  content: "";
+  display: block;
+  height: 16px;
+  /* Satu "ubin" rumput 8×4 piksel, diulang ke samping. Baris bawahnya transparan,
+     jadi warna tanah dari --ground yang terlihat. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='2' width='1' height='2' fill='%233d6b3f'/%3E%3Crect x='1' y='1' width='1' height='3' fill='%236b8f3a'/%3E%3Crect x='2' y='0' width='1' height='4' fill='%23a8c94a'/%3E%3Crect x='4' y='2' width='1' height='2' fill='%236b8f3a'/%3E%3Crect x='5' y='1' width='1' height='3' fill='%233d6b3f'/%3E%3Crect x='6' y='2' width='1' height='2' fill='%23a8c94a'/%3E%3C/svg%3E") repeat-x;
+  background-size: 32px 16px;
+  image-rendering: pixelated;
+}
+
+footer p {
+  margin: 0;
+  padding: 24px 0 30px;
+}
+
+/* --- Layar kecil (HP) --- */
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    gap: 6px;
+  }
+  nav { justify-content: center; gap: 4px 18px; }
+  .scene, .scene.short { height: 280px; }
+  .hero-sign {
+    margin-top: -50px;
+    padding: 18px 20px;
+  }
+  .hero-sign h1 { font-size: 1.6rem; }
+  .fact-box,
+  .entry {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .weird { border-left: 0; padding-left: 0; }
+  .facts { text-align: left; }
+  .flag { width: 160px; }
+  .tiles { justify-content: center; }
+  .back-to-top { right: 14px; bottom: 14px; }
+}
+
+/* Untuk pengguna yang mematikan animasi di pengaturan perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  .flicker { animation: none; }
+  .card, .logo img { transition: none; }
+}

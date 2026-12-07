@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-title-id="Hewan — Answrillion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animals — Answrillion</title>
+  <link rel="icon" href="assets/icons/duck.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Bahasa: dipasang di <head> supaya tidak berkedip saat halaman dibuka -->
+  <script src="lang.js"></script>
+</head>
+
+<!-- Tema hutan jamur ungu -->
+<body class="theme-mushroom">
+
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="assets/icons/duck.png" alt="">Answrillion</a>
+    <nav>
+      <a href="geography.html"><span lang="en">Geography</span><span lang="id">Geografi</span></a>
+      <a href="countries.html"><span lang="en">Countries</span><span lang="id">Negara</span></a>
+      <a href="animals.html" aria-current="page"><span lang="en">Animals</span><span lang="id">Hewan</span></a>
+      <a href="words.html"><span lang="en">Words</span><span lang="id">Kata</span></a>
+      <a href="more.html"><span lang="en">More</span><span lang="id">Lainnya</span></a>
+      <a href="about.html"><span lang="en">About</span><span lang="id">Tentang</span></a>
+    </nav>
+  </header>
+
+  <div class="scene short">
+    <canvas class="scene-canvas" data-scene="mushroom" aria-hidden="true"></canvas>
+  </div>
+
+  <main>
+    <section class="hero-sign pixel-frame">
+      <img class="sign-icon" src="assets/icons/snail.png" alt="">
+      <h1><span lang="en">Animals</span><span lang="id">Hewan</span></h1>
+      <p lang="en">Odd creatures, sorted by group. Pick a group to filter the list.</p>
+      <p lang="id">Makhluk-makhluk unik, dikelompokkan per golongan. Pilih golongan untuk menyaring daftarnya.</p>
+    </section>
+
+    <!-- Tombol filter. data-group harus sama dengan data-group di entri di bawah. -->
+    <div class="filters" role="group" aria-label="Filter by animal group" data-label-id="Saring per golongan hewan">
+      <button class="pixel-btn" data-group="all" aria-pressed="true"><span lang="en">All</span><span lang="id">Semua</span></button>
+      <button class="pixel-btn" data-group="mammal" aria-pressed="false"><span lang="en">Mammals</span><span lang="id">Mamalia</span></button>
+      <button class="pixel-btn" data-group="bird" aria-pressed="false"><span lang="en">Birds</span><span lang="id">Burung</span></button>
+      <button class="pixel-btn" data-group="reptile" aria-pressed="false"><span lang="en">Reptiles</span><span lang="id">Reptil</span></button>
+      <button class="pixel-btn" data-group="amphibian" aria-pressed="false"><span lang="en">Amphibians</span><span lang="id">Amfibi</span></button>
+      <button class="pixel-btn" data-group="fish" aria-pressed="false"><span lang="en">Fish</span><span lang="id">Ikan</span></button>
+      <button class="pixel-btn" data-group="invertebrate" aria-pressed="false"><span lang="en">Invertebrates</span><span lang="id">Avertebrata</span></button>
+    </div>
+
+    <div class="entries two-col">
+
+      <!-- Satu entri hewan. data-group dipakai oleh tombol filter.
+           Tulis setiap teks dua kali: lang="en" lalu lang="id". -->
+      <article class="entry pixel-frame" data-group="mammal">
+        <div>
+          <span class="badge"><span lang="en">Mammal</span><span lang="id">Mamalia</span></span>
+          <h3><span lang="en">Pink fairy armadillo</span><span lang="id">Armadilo peri merah muda</span></h3>
+          <p class="sci-name">Chlamyphorus truncatus</p>
+          <p lang="en">The smallest armadillo, around 10 cm long. It lives under the sandy plains of central Argentina and "swims" through loose sand.</p>
+          <p lang="id">Armadilo terkecil, panjangnya sekitar 10 cm. Hewan ini hidup di bawah dataran berpasir di Argentina bagian tengah dan "berenang" menembus pasir yang gembur.</p>
+          <p class="weird" lang="en">Its pink shell is attached to its body only along the spine, like a little cape.</p>
+          <p class="weird" lang="id">Cangkang merah mudanya hanya menempel di sepanjang tulang punggung, seperti jubah kecil.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/Pink_fairy_armadillo" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="mammal">
+        <div>
+          <span class="badge"><span lang="en">Mammal</span><span lang="id">Mamalia</span></span>
+          <h3>Aye-aye</h3>
+          <p class="sci-name">Daubentonia madagascariensis</p>
+          <p lang="en">A nocturnal lemur from Madagascar with big ears and a very long, thin middle finger.</p>
+          <p lang="id">Lemur nokturnal dari Madagaskar dengan telinga besar dan jari tengah yang sangat panjang dan kurus.</p>
+          <p class="weird" lang="en">It taps on tree bark and listens for hollow tunnels, then fishes out the grubs inside with that finger.</p>
+          <p class="weird" lang="id">Ia mengetuk-ngetuk kulit pohon sambil mendengarkan lorong yang berongga, lalu mengorek larva di dalamnya dengan jari itu.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/Aye-aye" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="bird">
+        <div>
+          <span class="badge"><span lang="en">Bird</span><span lang="id">Burung</span></span>
+          <h3><span lang="en">Shoebill</span><span lang="id">Paruh sepatu</span></h3>
+          <p class="sci-name">Balaeniceps rex</p>
+          <p lang="en">A huge, grey bird of East African swamps, with a bill shaped like a wooden clog.</p>
+          <p lang="id">Burung abu-abu raksasa dari rawa-rawa Afrika Timur, dengan paruh berbentuk seperti bakiak kayu.</p>
+          <p class="weird" lang="en">It can stand almost perfectly still for a long time, waiting for a lungfish to come up for air.</p>
+          <p class="weird" lang="id">Ia bisa berdiri nyaris tak bergerak dalam waktu lama, menunggu ikan paru muncul ke permukaan untuk mengambil napas.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/Shoebill" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="bird">
+        <div>
+          <span class="badge"><span lang="en">Bird</span><span lang="id">Burung</span></span>
+          <h3>Kākāpō</h3>
+          <p class="sci-name">Strigops habroptilus</p>
+          <p lang="en">A moss-green parrot from New Zealand that can't fly, is active at night, and is the heaviest parrot in the world.</p>
+          <p lang="id">Burung nuri hijau lumut dari Selandia Baru yang tidak bisa terbang, aktif di malam hari, dan merupakan nuri terberat di dunia.</p>
+          <p class="weird" lang="en">It has a strong, sweet, musty smell that people compare to honey or old wood.</p>
+          <p class="weird" lang="id">Tubuhnya berbau kuat, manis, dan apak, yang sering diibaratkan seperti madu atau kayu tua.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/K%C4%81k%C4%81p%C5%8D" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="reptile">
+        <div>
+          <span class="badge"><span lang="en">Reptile</span><span lang="id">Reptil</span></span>
+          <h3><span lang="en">Mata mata turtle</span><span lang="id">Kura-kura mata mata</span></h3>
+          <p class="sci-name">Chelus fimbriata</p>
+          <p lang="en">A South American river turtle whose flat, frilly head and shell look exactly like dead leaves and bark.</p>
+          <p lang="id">Kura-kura sungai dari Amerika Selatan yang kepala pipih berjumbainya dan tempurungnya sangat mirip daun kering dan kulit kayu.</p>
+          <p class="weird" lang="en">It doesn't chase fish. It opens its mouth very fast and sucks them in like a vacuum.</p>
+          <p class="weird" lang="id">Ia tidak mengejar ikan. Ia membuka mulutnya dengan sangat cepat dan menyedot mangsanya seperti penyedot debu.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/Mata_mata" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="amphibian">
+        <div>
+          <span class="badge"><span lang="en">Amphibian</span><span lang="id">Amfibi</span></span>
+          <h3>Axolotl</h3>
+          <p class="sci-name">Ambystoma mexicanum</p>
+          <p lang="en">A salamander from the lakes around Mexico City, with feathery gills sticking out of its head.</p>
+          <p lang="id">Salamander dari danau-danau di sekitar Kota Meksiko, dengan insang berbulu yang mencuat dari kepalanya.</p>
+          <p class="weird" lang="en">It usually stays in its baby (larval) form its whole life, and can regrow lost legs.</p>
+          <p class="weird" lang="id">Biasanya ia tetap dalam bentuk bayinya (larva) seumur hidup, dan bisa menumbuhkan kembali kakinya yang hilang.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/Axolotl" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="amphibian">
+        <div>
+          <span class="badge"><span lang="en">Amphibian</span><span lang="id">Amfibi</span></span>
+          <h3><span lang="en">Glass frog</span><span lang="id">Katak kaca</span></h3>
+          <p class="sci-name"><span lang="en">Family</span><span lang="id">Famili</span> Centrolenidae</p>
+          <p lang="en">Small tree frogs from Central and South America whose belly skin is see-through, so you can see the heart beating.</p>
+          <p lang="id">Katak pohon kecil dari Amerika Tengah dan Selatan yang kulit perutnya tembus pandang, sehingga detak jantungnya bisa terlihat.</p>
+          <p class="weird" lang="en">Some species hide most of their red blood cells in the liver while they sleep, to become even more transparent.</p>
+          <p class="weird" lang="id">Beberapa spesiesnya menyembunyikan sebagian besar sel darah merahnya di hati saat tidur, supaya tubuhnya makin transparan.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/Glass_frog" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="fish">
+        <div>
+          <span class="badge"><span lang="en">Fish</span><span lang="id">Ikan</span></span>
+          <h3><span lang="en">Blobfish</span><span lang="id">Ikan blob</span></h3>
+          <p class="sci-name">Psychrolutes marcidus</p>
+          <p lang="en">A deep-sea fish from off the coasts of Australia and New Zealand, famous for its droopy face.</p>
+          <p lang="id">Ikan laut dalam dari lepas pantai Australia dan Selandia Baru, terkenal karena wajahnya yang melorot.</p>
+          <p class="weird" lang="en">It only looks like a sad blob when pulled to the surface. In the deep sea, water pressure keeps it fish-shaped.</p>
+          <p class="weird" lang="id">Ia hanya tampak seperti gumpalan sedih saat ditarik ke permukaan. Di laut dalam, tekanan air membuatnya tetap berbentuk ikan.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/Blobfish" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="entry pixel-frame" data-group="invertebrate">
+        <div>
+          <span class="badge"><span lang="en">Invertebrate</span><span lang="id">Avertebrata</span></span>
+          <h3><span lang="en">Mantis shrimp</span><span lang="id">Udang mantis</span></h3>
+          <p class="sci-name"><span lang="en">Order</span><span lang="id">Ordo</span> Stomatopoda</p>
+          <p lang="en">A colorful sea crustacean with some of the most complex eyes of any animal.</p>
+          <p lang="id">Krustasea laut berwarna-warni yang punya salah satu mata paling rumit di antara semua hewan.</p>
+          <p class="weird" lang="en">Its club-like arms strike so fast they can crack snail shells, one of the quickest punches in nature.</p>
+          <p class="weird" lang="id">Lengannya yang seperti pentungan memukul begitu cepat hingga bisa memecahkan cangkang siput, salah satu pukulan tercepat di alam.</p>
+          <a class="source" href="https://en.wikipedia.org/wiki/Mantis_shrimp" target="_blank" rel="noopener"><span lang="en">Source</span><span lang="id">Sumber</span> ↗</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="back-link"><a class="pixel-btn btn-tan" href="index.html">← <span lang="en">Back home</span><span lang="id">Kembali ke beranda</span></a></p>
+  </main>
+
+  <footer>
+    <p>Answrillion · <span lang="en">a passion project</span><span lang="id">proyek dari hati</span></p>
+  </footer>
+
+  <script src="pixel-art.js"></script>
+  <script src="back-to-top.js"></script>
+  <!-- Tombol filter (dipakai bersama dengan halaman Negara) -->
+  <script src="filter.js"></script>
+</body>
+</html>

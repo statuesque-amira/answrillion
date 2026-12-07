@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-title-id="Tentang — Answrillion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Answrillion</title>
+  <link rel="icon" href="assets/icons/duck.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Bahasa: dipasang di <head> supaya tidak berkedip saat halaman dibuka -->
+  <script src="lang.js"></script>
+</head>
+
+<!-- Tema dasar (hutan lentera), sama seperti Beranda -->
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="assets/icons/duck.png" alt="">Answrillion</a>
+    <nav>
+      <a href="geography.html"><span lang="en">Geography</span><span lang="id">Geografi</span></a>
+      <a href="countries.html"><span lang="en">Countries</span><span lang="id">Negara</span></a>
+      <a href="animals.html"><span lang="en">Animals</span><span lang="id">Hewan</span></a>
+      <a href="words.html"><span lang="en">Words</span><span lang="id">Kata</span></a>
+      <a href="more.html"><span lang="en">More</span><span lang="id">Lainnya</span></a>
+      <a href="about.html" aria-current="page"><span lang="en">About</span><span lang="id">Tentang</span></a>
+    </nav>
+  </header>
+
+  <div class="scene short">
+    <canvas class="scene-canvas" data-scene="forest" aria-hidden="true"></canvas>
+  </div>
+
+  <main>
+    <section class="hero-sign pixel-frame">
+      <img class="sign-icon" src="assets/icons/duck.png" alt="">
+      <h1><span lang="en">About Answrillion</span><span lang="id">Tentang Answrillion</span></h1>
+      <p lang="en">A tiny encyclopedia of things that are fun to know.</p>
+      <p lang="id">Ensiklopedia kecil berisi hal menarik untuk dijelajahi.</p>
+    </section>
+
+    <section>
+      <h2><span lang="en">What is Answrillion?</span><span lang="id">Apa itu Answrillion?</span></h2>
+      <div class="entries">
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/book.png" alt="">
+          <div>
+            <p lang="en">Answrillion is a small passion project: a collection of facts you probably won't find on the first page of a search. Strange borders, tiny countries, odd animals, five-letter words, and the stories behind familiar brands.</p>
+            <p lang="id">Answrillion adalah proyek kecil-kecilan punya amira isinya kumpulan fakta yang gabakal kamu temuin di halaman depan Google search, atau kepikiran aja engga. Ada batas negara unik, negara-negara kecil, hewan yang ga kamu sangka ada di dunia, kata lima huruf, dan kisah dibalik merk-merk familiar.</p>
+            <p lang="en">It isn't trying to know everything (we all know Google exists). Each entry is short, a little bit surprising, and meant to be read in a minute or two.</p>
+            <p lang="id">Situs ini tidak berusaha untuk tahu segalanya (lagian juga ada Google). Isi setiap keterangan pendek, menggugah rasa ingin tahumu, dan dibuat untuk dibaca dalam satu atau dua menit.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2><span lang="en">What's inside</span><span lang="id">Ada apa saja di sini?</span></h2>
+      <div class="cards">
+        <a href="geography.html" class="card pixel-frame">
+          <img src="assets/icons/earth.png" alt="">
+          <h3><span lang="en">Geography</span><span lang="id">Geografi</span></h3>
+          <p lang="en">Odd borders, remote places and strange landscapes.</p>
+          <p lang="id">Perbatasan unik, tempat terpencil, dan bentang alam yang mungkin baru kamu tahu.</p>
+        </a>
+        <a href="countries.html" class="card pixel-frame">
+          <img src="assets/icons/flag.png" alt="">
+          <h3><span lang="en">Countries</span><span lang="id">Negara</span></h3>
+          <p lang="en">Small countries, their independence stories and fun facts.</p>
+          <p lang="id">Negara-negara kecil, kisah kemerdekaannya, dan fakta-fakta seru.</p>
+        </a>
+        <a href="animals.html" class="card pixel-frame">
+          <img src="assets/icons/snail.png" alt="">
+          <h3><span lang="en">Animals</span><span lang="id">Hewan</span></h3>
+          <p lang="en">Unusual creatures, sorted by group.</p>
+          <p lang="id">Hewan-hewan tak biasa, dikelompokkan per golongan.</p>
+        </a>
+        <a href="words.html" class="card pixel-frame">
+          <img src="assets/icons/book.png" alt="">
+          <h3><span lang="en">Words</span><span lang="id">Kata</span></h3>
+          <p lang="en">Five-letter words with short definitions.</p>
+          <p lang="id">Kata lima huruf beserta definisi singkatnya.</p>
+        </a>
+        <a href="more.html" class="card pixel-frame">
+          <img src="assets/icons/mushroom.png" alt="">
+          <h3><span lang="en">More</span><span lang="id">Lainnya</span></h3>
+          <p lang="en">Brand origins and random curiosities.</p>
+          <p lang="id">Asal-usul merek dan hal menarik lainnya.</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2><span lang="en">How facts are checked</span><span lang="id">Bagaimana fakta diperiksa</span></h2>
+      <div class="entries">
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/compass.png" alt="">
+          <div>
+            <ul class="facts">
+              <li lang="en">Every entry links to at least one source. Look for <b>Source ↗</b> at the bottom of each card.</li>
+              <li lang="id">Setiap entri punya tautan ke setidaknya satu sumber. Cari tulisan <b>Sumber ↗</b> di bagian bawah setiap kartu.</li>
+              <li lang="en">When something is a legend, a tradition or a popular story rather than a proven fact, the entry says so.</li>
+              <li lang="id">Kalau sesuatu adalah legenda, tradisi, atau cerita populer dan bukan fakta yang sudah terbukti, entrinya akan menyebutkan hal itu.</li>
+              <li lang="en">Numbers like sizes and distances are rounded, so they stay easy to remember.</li>
+              <li lang="id">Angka seperti ukuran dan jarak dibulatkan supaya mudah diingat.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2><span lang="en">Meet Eigenduckling</span><span lang="id">Kenalan dulu sama Eigenduckling!</span></h2>
+      <div class="entries">
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/duck.png" alt="Eigenduckling, a duck wearing a pink bunny hat" data-alt-id="Eigenduckling, anak bebek bertopi kelinci pink">
+          <div>
+            <p lang="en">The little duck in the pink bunny hat is <b>Eigenduckling</b>, the face of Answrillion. You'll find it in the top corner of every page, wobbling when you hover over it.</p>
+            <p lang="id">Anak bebek bertopi kelinci pink ini namanya <b>Eigenduckling</b>, maskot Answrillion. Coba cari di pojok atas setiap halaman, kalo kursormu lewat di atasnya, dia bakal goyang :D </p>
+            <p lang="en">The name comes from its maker, who thinks everything "eigen" is fun (eigenvalues, eigenvectors, eigen-anything) and sees them all as little ducklings.</p>
+            <p lang="id">Namanya berasal dari yang bikin, dia nganggep semua hal berbau "eigen" itu seru (nilai eigen, vektor eigen, eigen-apa aja) dan melihat mereka semua sebagai anak-anak bebek kecil.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2><span lang="en">About the maker</span><span lang="id">Tentang pembuatnya</span></h2>
+      <div class="entries">
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/heart.png" alt="">
+          <div>
+            <p lang="en">Hi, I'm <b>Amira!</b>, a first-year computer science student.</p>
+            <p lang="id">Haiiii, aku <b>Amira!</b>, mahasiswi tahun pertama ilmu komputer.</p>
+            <p lang="en">As a child I loved encyclopedias, and growing up I enjoyed every kind of pixel art I could find. Answrillion brings those two things together.</p>
+            <p lang="id">Waktu kecil aku suka banget baca ensiklopedia, dan aku juga suka liat-liatin pixel art waktu lagi gabut dulu. Jadii aku bikin Answrillion buat gabungin keduanya!</p>
+            <p lang="en">I made it as a little gift to my younger self.</p>
+            <p lang="id">Aku bikin web ini sebagai hadiah ke Amira kecil yang banyak tanya.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2><span lang="en">Credits</span><span lang="id">Kredit</span></h2>
+      <div class="entries">
+        <article class="entry pixel-frame">
+          <img class="entry-icon" src="assets/icons/sparkle.png" alt="">
+          <div>
+            <ul class="facts">
+              <li lang="en"><b>Made by:</b> Amira.</li>
+              <li lang="id"><b>Dibuat oleh:</b> Amira.</li>
+              <li lang="en"><b>Mascot, icons and flags:</b> pixel art made for Answrillion.</li>
+              <li lang="id"><b>Maskot, ikon, dan bendera:</b> pixel art yang dibuat untuk Answrillion.</li>
+              <li lang="en"><b>Scenes at the top of each page:</b> drawn pixel by pixel with code, including the fireflies, petals and stars.</li>
+              <li lang="id"><b>Pemandangan di atas setiap halaman:</b> digambar piksel demi piksel dengan kode, termasuk kunang-kunang, kelopak bunga, dan bintangnya.</li>
+              <li lang="en"><b>Fonts:</b> <a href="https://fonts.google.com/specimen/Pixelify+Sans" target="_blank" rel="noopener">Pixelify Sans</a> and <a href="https://fonts.google.com/specimen/VT323" target="_blank" rel="noopener">VT323</a>, from Google Fonts.</li>
+              <li lang="id"><b>Font:</b> <a href="https://fonts.google.com/specimen/Pixelify+Sans" target="_blank" rel="noopener">Pixelify Sans</a> dan <a href="https://fonts.google.com/specimen/VT323" target="_blank" rel="noopener">VT323</a>, dari Google Fonts.</li>
+              <li lang="en"><b>Built with:</b> plain HTML, CSS and JavaScript.</li>
+              <li lang="id"><b>Dibuat dengan:</b> HTML, CSS, dan JavaScript biasa.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="back-link"><a class="pixel-btn btn-tan" href="index.html">← <span lang="en">Back home</span><span lang="id">Kembali ke beranda</span></a></p>
+  </main>
+
+  <footer>
+    <p>Answrillion · <span lang="en">a passion project</span><span lang="id">proyek dari hati</span></p>
+  </footer>
+
+  <script src="pixel-art.js"></script>
+  <script src="back-to-top.js"></script>
+</body>
+</html>
